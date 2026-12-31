@@ -66,3 +66,12 @@ Zasady rysowania:
 - `setup.sh` nie pobiera głosu: npm jest zablokowany. Zrób film z napisami i dźwiękiem, powiedz wprost, że brakuje lektora, i podaj narrację do nagrania.
 - Brak przeglądarki do rysowania: `python3 -m playwright install chromium`.
 - Nie udawaj gotowego filmu, jeśli powstał tylko scenariusz.
+
+## Dłuższe filmy (poziome) i miniatury
+
+- W `story.json` dodaj `"format": "16:9"`. Obraz ma wtedy 1920×1080, `W`, `H`, `CX`, `CY` i `PO` (true) są dostępne w scenes.js, środek kamery to 960,540.
+- Napisy w poziomie leżą na y≈920–1000. Bohatera trzymaj między y 80 a 860; `body()` ma ok. 800 px, więc zwykle skala 0.7–0.9 i stopy na y≈1000.
+- Zmiana obrazu co 3–6 s, co 60–90 s nowy rozdział z inną paletą. Ta sama scena nie może wrócić bez zmiany.
+- `python3 make.py miniatura KATALOG`: rysuje `window.thumb` z pliku `miniatura.js` (układ 1920×1080) i zapisuje `miniatura.jpg` 1280×720. Zasada: jedna wielka twarz lub przedmiot, 2–4 słowa, mocny kontrast, czytelne przy szerokości 160 px. Prawy dolny róg zostaje pusty (tam YouTube pokazuje czas).
+- `podglad` przy długim filmie wywołuj z wybranymi sekundami, po ok. 20 klatek naraz.
+- Film powyżej 90 MB zmniejsza się sam (limit GitHuba to 100 MB). Renderuj z limitem czasu 600000 ms, a dłuższe filmy w tle.
