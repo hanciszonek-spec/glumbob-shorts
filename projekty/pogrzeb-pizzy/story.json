@@ -1,0 +1,226 @@
+{
+ "title": "Pogrzeb pizzy",
+ "voice": {
+  "sid": 5,
+  "speed": 1.13
+ },
+ "tail": 0.9,
+ "lines": [
+  {
+   "id": "l1",
+   "say": "Na ten pogrzeb przyjechał gubernator.",
+   "cap": [
+    "NA TEN POGRZEB PRZYJECHAŁ|*GUBERNATOR*"
+   ],
+   "gap": 0.12
+  },
+  {
+   "id": "l2",
+   "say": "W grobie leżało trzydzieści tysięcy sztuk pizzy!",
+   "hot": true,
+   "gain": 1.5,
+   "gap": 0.35,
+   "cap": [
+    "W GROBIE LEŻAŁO|*30 000 PIZZ*"
+   ],
+   "check": "W grobie leżało 30 tysięcy sztuk pizzy"
+  },
+  {
+   "id": "l3",
+   "say": "Michigan, rok tysiąc dziewięćset siedemdziesiąty trzeci.",
+   "cap": [
+    "MICHIGAN, *1973*"
+   ],
+   "check": "Michigan, rok 1973"
+  },
+  {
+   "id": "l4",
+   "say": "Mario produkuje mrożoną pizzę. Dzwoni telefon.",
+   "cap": [
+    "MARIO ROBI|*MROŻONĄ PIZZĘ*",
+    "DZWONI TELEFON"
+   ]
+  },
+  {
+   "id": "l5",
+   "say": "W pieczarkach może być... jad kiełbasiany!",
+   "speed": 0.95,
+   "cap": [
+    "W PIECZARKACH MOŻE BYĆ|*JAD KIEŁBASIANY*"
+   ]
+  },
+  {
+   "id": "l6",
+   "say": "Jedna z najsilniejszych trucizn na świecie.",
+   "speed": 1.05,
+   "gap": 0.25,
+   "cap": [
+    "JEDNA Z NAJSILNIEJSZYCH|*TRUCIZN ŚWIATA*"
+   ]
+  },
+  {
+   "id": "l7",
+   "say": "Laboratorium robi test. Pizzę dostają dwie myszy.",
+   "cap": [
+    "LABORATORIUM ROBI TEST",
+    "PIZZĘ DOSTAJĄ|*DWIE MYSZY*"
+   ],
+   "gap": 0.35
+  },
+  {
+   "id": "l8",
+   "say": "Obie zdychają.",
+   "speed": 0.98,
+   "gain": -1,
+   "gap": 0.45,
+   "cap": [
+    "*OBIE ZDYCHAJĄ*"
+   ]
+  },
+  {
+   "id": "l9",
+   "say": "Mario wycofuje wszystko. Prawie trzydzieści tysięcy sztuk.",
+   "cap": [
+    "MARIO WYCOFUJE|*WSZYSTKO*",
+    "PRAWIE *30 000* SZTUK"
+   ],
+   "check": "Mario wycofuje wszystko. Prawie 30 tysięcy sztuk"
+  },
+  {
+   "id": "l10",
+   "say": "Mógł je wyrzucić po cichu.",
+   "speed": 1.05,
+   "cap": [
+    "MÓGŁ JE WYRZUCIĆ|PO CICHU"
+   ],
+   "gap": 0.25
+  },
+  {
+   "id": "l11",
+   "say": "On kazał wykopać grób. Głęboki na ponad pięć metrów!",
+   "hot": true,
+   "cap": [
+    "KAZAŁ WYKOPAĆ|*GRÓB*",
+    "GŁĘBOKI NA|*PONAD 5 METRÓW*"
+   ]
+  },
+  {
+   "id": "l12",
+   "say": "Pizze jadą czterema wywrotkami. Przychodzi kilkaset osób.",
+   "cap": [
+    "PIZZE JADĄ|*4 WYWROTKAMI*",
+    "PRZYCHODZI|*KILKASET OSÓB*"
+   ]
+  },
+  {
+   "id": "l13",
+   "say": "Gubernator mówi o odwadze w obliczu tragedii.",
+   "speed": 1.03,
+   "cap": [
+    "GUBERNATOR MÓWI O ODWADZE|W OBLICZU *TRAGEDII*"
+   ]
+  },
+  {
+   "id": "l14",
+   "say": "Na grobie kwiaty. Czerwone jak sos, białe jak ser.",
+   "speed": 1.05,
+   "cap": [
+    "NA GROBIE KWIATY",
+    "CZERWONE JAK *SOS*|BIAŁE JAK *SER*"
+   ],
+   "gap": 0.25
+  },
+  {
+   "id": "l15",
+   "say": "A na poczęstunek dla żałobników...",
+   "speed": 1.03,
+   "cap": [
+    "A NA POCZĘSTUNEK|DLA ŻAŁOBNIKÓW..."
+   ],
+   "gap": 0.45
+  },
+  {
+   "id": "l16",
+   "say": "Pizza!",
+   "hot": true,
+   "gain": 2.5,
+   "speed": 1.0,
+   "cap": [
+    "*PIZZA*"
+   ],
+   "gap": 0.45
+  },
+  {
+   "id": "l17",
+   "say": "Ktoś pyta, czy to bezpieczne.",
+   "cap": [
+    "KTOŚ PYTA, CZY TO|*BEZPIECZNE*"
+   ]
+  },
+  {
+   "id": "l18",
+   "say": "Mario na to: gubernator zjadł i jeszcze żyje!",
+   "cap": [
+    "GUBERNATOR ZJADŁ",
+    "I *JESZCZE ŻYJE*"
+   ],
+   "gap": 0.4
+  },
+  {
+   "id": "l19",
+   "say": "Potem ktoś dokładnie zbadał te myszy.",
+   "speed": 1.03,
+   "cap": [
+    "POTEM KTOŚ ZBADAŁ|TE *MYSZY*"
+   ],
+   "gap": 0.25
+  },
+  {
+   "id": "l20",
+   "say": "Nie zabiła ich pizza. Zabiła je zupełnie inna choroba.",
+   "speed": 1.03,
+   "cap": [
+    "NIE ZABIŁA ICH *PIZZA*",
+    "ZABIŁA JE|*INNA CHOROBA*"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "l21",
+   "say": "W pizzach Maria jadu nigdy nie było.",
+   "speed": 0.95,
+   "cap": [
+    "W PIZZACH MARIA JADU|*NIGDY NIE BYŁO*"
+   ],
+   "gap": 0.35
+  },
+  {
+   "id": "l22",
+   "say": "Firma Maria już się nie podniosła.",
+   "speed": 1.0,
+   "gain": -1.5,
+   "cap": [
+    "FIRMA MARIA JUŻ SIĘ|NIE PODNIOSŁA"
+   ],
+   "gap": 0.35
+  },
+  {
+   "id": "l23",
+   "say": "A w tamtym grobie pochowano",
+   "speed": 1.0,
+   "cap": [
+    "A W TAMTYM GROBIE|POCHOWANO"
+   ],
+   "gap": 0.2
+  },
+  {
+   "id": "l24",
+   "say": "trzydzieści tysięcy niewinnych.",
+   "speed": 0.95,
+   "cap": [
+    "30 000 *NIEWINNYCH*"
+   ],
+   "check": "30 tysięcy niewinnych"
+  }
+ ]
+}

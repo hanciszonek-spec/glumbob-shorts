@@ -1,0 +1,1 @@
+{"music":[{"from":"a1","to":"a3","mode":"p"}],"fx":[{"at":"a1","dt":0.05,"name":"hit","g":0.8},{"at":"a2","name":"step","n":4,"every":0.28,"g":0.4},{"at":"a3","dt":0.25,"name":"boom","g":0.9},{"at":"a4","dt":0.7,"name":"tick","g":0.7},{"at":"a4","dt":1.1,"name":"heart","n":3,"every":0.7,"g":0.5}]}

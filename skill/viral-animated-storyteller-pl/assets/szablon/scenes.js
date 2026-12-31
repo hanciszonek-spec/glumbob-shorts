@@ -1,0 +1,7 @@
+// Fikcyjna próbka techniczna. Zastąp ją własnymi rysunkami, nie przerabiaj tej historii.
+function lampa(x,y,s,on){at(x,y,s,()=>{if(on){el(0,-330,430,430,'#ffd26b33');el(0,-330,300,300,'#ffd26b55')}po([[-90,0],[90,0],[60,-40],[-60,-40]],'#5b3a8c',INK,12);po([[0,-40],[0,-240]],0,INK,34,0);po([[-170,-230],[170,-230],[95,-450],[-95,-450]],on?'#ffcf33':'#4d4663',INK,14)})}
+function sasiad(t,o){return()=>{el(0,0,140,155,'#e9a77c',INK,10);po([[-140,-40],[-120,-190,0,-185],[120,-190,140,-40],[60,-110,-60,-110]],'#3b2a4d');eye(-52,-6,34,{look:o.look||0,open:o.big?1.25:1,line:1});eye(52,-6,34,{look:o.look||0,open:o.big?1.25:1,line:1});o.big?el(0,92,32,42,INK):po([[-40,84],[40,80]],0,INK,12,0)}}
+scene('a1',(t)=>{bg('#1a1038','#5b2a6e','#d9566a');rays(540,900,'#ffcf3314',t);lampa(540,1330,1.5,1)},t=>[1.05+t*.02]);
+scene('a2',(t,d)=>{bg('#23406b','#7fb0a8');po([[-400,1500],[1500,1500],[1500,2400],[-400,2400]],'#7a4d3a');lampa(820,1500,.9,1);body(L(-200,360,out(p(t,0,1.1))),1640,1.05,{walk:t<1.1?t*9:0,coat:'#3f9c8c',shade:'#2c7468',line:1},sasiad(t,{look:1}))});
+scene('a3',(t)=>{bg('#ff8a4a','#ffcf33');lampa(540,1120,1.1,1);burst(790,560,1,p(t,.3,.5),'CO?!',.15)},t=>[1.1+t*.05,540,900,t<.3?12:0]);
+scene('a4',(t,d,m)=>{const z=t>.7;bg(...(z?['#070510','#1a1330']:['#23406b','#7fb0a8']));lampa(800,1500,.9,!z);body(360,1640,1.05,{up:z,coat:z?'#1f4d45':'#3f9c8c',shade:'#17352f',line:1},sasiad(t,{big:z,look:1}))});

@@ -1,0 +1,7 @@
+{"title":"Szablon testowy","voice":{"sid":5,"speed":1.13},"tail":0.55,
+ "lines":[
+  {"id":"a1","say":"Ta lampa świeci od roku. Nie jest podłączona!","hot":true,"gap":0.25,"cap":["TA LAMPA ŚWIECI|OD *ROKU*","NIE JEST|*PODŁĄCZONA*"]},
+  {"id":"a2","say":"Sąsiad przyszedł sprawdzić kabel.","cap":["SĄSIAD SPRAWDZA|*KABEL*"]},
+  {"id":"a3","say":"Kabla nie było.","speed":0.98,"gap":0.4,"cap":["KABLA|*NIE BYŁO*"]},
+  {"id":"a4","say":"Lampa zgasła. Dopiero wtedy się przestraszył.","speed":1.05,"cap":["LAMPA ZGASŁA","DOPIERO WTEDY SIĘ|*PRZESTRASZYŁ*"]}
+ ]}

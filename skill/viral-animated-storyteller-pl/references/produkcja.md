@@ -1,0 +1,68 @@
+# Produkcja filmu
+
+Wszystko działa lokalnie i za darmo. `S` to katalog tego skilla.
+
+```
+bash S/scripts/setup.sh                      # raz na sesję: głos i kontrola wymowy z npm
+python3 S/scripts/make.py nowy FILM          # nowy katalog z szablonem
+python3 S/scripts/make.py glos FILM          # lektor + dokładne czasy
+python3 S/scripts/make.py podglad FILM       # podglad.jpg: 2 kadry na scenę
+python3 S/scripts/make.py podglad FILM 3.2 7 # wybrane sekundy
+python3 S/scripts/make.py film FILM          # dźwięk, render, miks, kontrola słów
+```
+
+Kolejność: `story.json` → `glos` → `scenes.js` → `podglad`, popraw, powtórz → `cues.json` → `film`. Pełny render rób raz, po obejrzeniu podglądu. Trwa zwykle 1-3 minuty, więc ustaw długi limit czasu.
+
+## story.json
+
+```json
+{"title":"Nazwa pliku","voice":{"sid":5,"speed":1.13},"tail":0.55,
+ "lines":[{"id":"a1","say":"Tekst dla lektora.","cap":["PIERWSZY NAPIS","DRUGI|*WAŻNE*"],"gap":0.2,"speed":1.0,"gain":2,"hot":true}]}
+```
+
+- Jedna kwestia to jedno krótkie zdanie albo dwa bardzo krótkie. Dzięki temu cięcia trafiają co do klatki.
+- `cap`: `|` łamie wiersz, `*słowo*` robi żółte. Napis skraca kwestię, nie powtarza jej w całości. Położenie: `{"t":"TEKST","y":1480}`.
+- `hot` = okrzyk, `gain` w dB (szept -2, krzyk +2,5), `speed` poniżej 1 zwalnia przed puentą, `gap` to cisza po kwestii. Przed największym zwrotem daj 0,4-0,75 s ciszy.
+- `check`: tekst do porównania, gdy zapis fonetyczny w `say` różni się od pisowni.
+- Kwestia oznaczona „SPRAWDŹ” ma niewyraźną wymowę. Zmień szyk lub słowo. Ujęcia są zapamiętane, więc zmiana jednej kwestii nie nagrywa reszty.
+
+Głosy (`sid`): 5 męski żywy (domyślny) · 9 męski niski · 7 męski spokojny · 0 kobiecy · 1 kobiecy wysoki. Głos domyślny zostaje, dopóki użytkownik nie wybierze innego. Model Supertonic 3 ma licencję OpenRAIL-M, która dopuszcza użycie komercyjne. Bez podszywania się pod kogokolwiek.
+
+## scenes.js
+
+`scene('id_kwestii', (t,d,m)=>{...}, (t,d,m)=>[zoom, x, y, wstrząs])` - scena zaczyna się razem z kwestią i trwa do następnej sceny. `t` to sekundy od początku sceny, `d` jej długość, `m('a7')` chwila rozpoczęcia innej kwestii. Dzięki temu nie wpisujesz czasów na sztywno.
+
+Płótno 1080×1920. Napisy zajmują pas y≈1360-1600, środek x=510. Bohatera trzymaj między y=250 a 1330. Prawy brzeg (x>950) i dół (y>1650) zasłania interfejs YouTube.
+
+Narzędzia z `engine.js`:
+
+- kształty: `el` elipsa, `po` wielokąt i krzywe, `at` przesunięcie/skala/obrót, `txt` napis, `bg` gradient tła,
+- gotowe: `eye`, `body` (ludzik z chodem i własną głową), `burst` (dymek okrzyku), `tree`, `house`, `rays`, `fall` (deszcz, śnieg, liście, pył),
+- ruch: `p(t,a,b)` postęp, `ez` łagodnie, `out` hamowanie, `back` ze sprężyną, `R(i)` stały los, `L(a,b,k)` przejście.
+
+Zasady rysowania:
+
+- Najpierw jedna funkcja na bohatera, z parametrami miny, spojrzenia i pozy. Dopiero potem sceny.
+- Coś zawsze się rusza: oddech, oczy, chód, opad, kamera.
+- Mieszaj plany: zbliżenie oczu, cały plan, widok z góry, ciemność z jednym światłem, licznik, mapa, przekrój. Ten sam plan najwyżej dwa razy z rzędu.
+- Mocny moment: zmiana całego tła + wstrząs kamery 10-15 + `burst` albo uderzenie dźwięku.
+- Bez losowości spoza `R`, bo każda klatka jest rysowana osobno.
+- Usuń z szablonu lampę i sąsiada.
+
+## cues.json
+
+```json
+{"music":[{"from":"a1","to":"a5","mode":"p"}],
+ "fx":[{"at":"a3","dt":0.2,"name":"boom","g":0.9},{"at":"a4","name":"step","n":4,"every":0.3,"g":0.4,"args":{}}]}
+```
+
+- `mode`: `p` skradanie, `t` napięcie, `h` pościg. Koniec filmu to `"to":"KONIEC"`. Przed puentą zostaw ciszę.
+- Efekty: whoosh, boom, hit, pop, bell, tick, step, riser, heart, wind, splash, creak, squeak, growl, crackle. Świst przy zmianie sceny dodaje się sam.
+- Własny dźwięk: funkcja w `FILM/moje_dzwieki.py` zwracająca tablicę próbek (dostępne `np`, `SR`, `T`, `nz`, `bp`, `lp`).
+- Nie używaj cudzej muzyki ani nagrań.
+
+## Gdy coś nie działa
+
+- `setup.sh` nie pobiera głosu: npm jest zablokowany. Zrób film z napisami i dźwiękiem, powiedz wprost, że brakuje lektora, i podaj narrację do nagrania.
+- Brak przeglądarki do rysowania: `python3 -m playwright install chromium`.
+- Nie udawaj gotowego filmu, jeśli powstał tylko scenariusz.
