@@ -1,0 +1,10 @@
+# pliki robocze, make.py tworzy je od nowa
+__pycache__/
+projekty/*/.*
+projekty/*/*.mp4
+projekty/*/*.wav
+projekty/*/podglad.jpg
+projekty/*/anton.ttf
+projekty/*/engine.js
+projekty/*/film.html
+projekty/*/timing.json
