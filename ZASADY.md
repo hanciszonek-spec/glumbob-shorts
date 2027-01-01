@@ -28,4 +28,4 @@ Kanał: prawdziwe historie i zaskakujące wyjaśnienia, po polsku, z humorem i g
 - Próg publikacji: uczciwie co najmniej 8/10 za hook, historię i obraz.
 
 ## Wnioski z danych
-- (brak danych, kanał startuje 1 stycznia 2027)
+- Przed 1 stycznia 2027 na kanale było już 7 Shortsów: 5 po angielsku (Grumblobs, zodiak) i 2 po polsku, w tym „Wrony i maska”. To punkt odniesienia, ale inny format i język.
