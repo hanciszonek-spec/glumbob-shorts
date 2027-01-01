@@ -1,7 +1,7 @@
 # Generał pingwin
 
-**Tytuł:** 160 żołnierzy staje na baczność. Idzie pingwin.
-**Zapasowe:** Ten pingwin jest generałem. Naprawdę · Dlaczego żołnierze salutują pingwinowi?
+**Tytuł:** Ten generał nie wygrał ani jednej bitwy
+**Zapasowe:** 160 żołnierzy staje na baczność. Idzie pingwin. · Ten pingwin jest generałem. Naprawdę · Dlaczego żołnierze salutują pingwinowi?
 
 **Opis:**
 Zoo w Edynburgu, 21 sierpnia 2023. Pingwin Sir Nils Olav zostaje generałem majorem norweskiej Gwardii Królewskiej.
@@ -35,9 +35,13 @@ Pingwin awansuje za samą obecność, szeregowy nie awansuje za nic. Trzy stopni
 | h1 | Sierżant | Baczność! Idzie generał! | krzyk w kadr, na gwardię pada ogromny cień |
 | h2 | Szeregowy | Przecież to pingwin. | zza sierżanta wychodzi mały pingwin w czapce |
 | h3 | Sierżant | Generał pingwin! | krzyk w twarz szeregowego |
-| a1–a2 | Opowiadacz | To się dzieje naprawdę. Zoo w Edynburgu. 160 żołnierzy norweskiej gwardii. I jeden pingwin na przeglądzie. | brama zoo, tłum, szpaler |
-| b1–b4 | Opowiadacz | Pierwszy stopień w 1972. Żołnierze wracają do zoo? Awans! Wracają znowu? Awans! Kapral! Potem sierżant! A w końcu... rycerz! | schody kariery, miecz |
+| n1–n2 | Dialog | A co on zrobił? / Nic! I robi to świetnie! | pingwin w blasku medali |
+| a2 | Opowiadacz | 160 żołnierzy norweskiej gwardii. I jeden pingwin na przeglądzie. | tłum, szpaler |
+| b1–b4 | Opowiadacz | Pierwszy stopień w 1972. Żołnierze wracają do zoo w Edynburgu? Awans! Wracają znowu? Awans! Kapral! Potem sierżant! A w końcu... rycerz! | schody kariery, miecz |
 | b5–b8 | Dialog | Jaki rycerz?! / Król się zgodził! / A mój awans? / A połkniesz całego śledzia? | zbliżenie, dokument „TAK!”, śledź |
 | c1–c2 | Opowiadacz | Rok 2023. Pingwin zostaje generałem. Za co? Świeci przykładem dla innych pingwinów. | fajerwerki, podziw pingwinów |
 | d1–d5 | Wszyscy | On służy już ponad 50 lat. / To ile on ma lat? / To już trzeci pingwin. To samo imię. Ten sam stopień. / Czyli on to odziedziczył? / Ciszej! Generał śpi. | tablica, trzy portrety, noc |
 | e1 | Szeregowy | Panie sierżancie... A jak się zostaje pingwinem? | cięcie: szeregowy w stroju pingwina, pętla |
+
+## Wersja 2 (1 stycznia)
+Usunięty reset „To się dzieje naprawdę. Zoo w Edynburgu” z 5. sekundy. W jego miejscu pytanie i żart. Miejsce pada dopiero ok. 15. sekundy. W hooku zmiana kadru przed 1. sekundą. Tytuł nie zdradza pingwina.

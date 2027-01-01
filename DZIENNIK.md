@@ -15,6 +15,7 @@ Wzór:
 ### 2027-01-05 General pingwin
 - Dane: brak, przed publikacją.
 - Nie zadziałało (ocena własna): pingwin pojawia się dopiero po ok. 2,3 s; środek z awansami jest najspokojniejszy; 47 s zamiast 35–45.
+- Wersja 2 przed publikacją: usunięty reset w 5. sekundzie, zmiana kadru w hooku przed 1. sekundą, reakcja szeregowego w środku, tytuł bez zdradzania pingwina. Długość nadal 47 s.
 - Przyczyna: hipoteza. Trzy podobne sceny awansów bez reakcji postaci.
 - Naprawa w następnym filmie: w środkowej części co najmniej jedna reakcja lub przeszkoda na każde 5 s, długość do 45 s, po „Generał pingwin!” brak resetu „To się dzieje naprawdę. Zoo w Edynburgu”.
 - Sprawdzenie: za wcześnie.

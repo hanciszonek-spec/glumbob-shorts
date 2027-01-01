@@ -1,23 +1,23 @@
 {
  "title": "General pingwin",
- "tail": 1.9,
+ "tail": 1.6,
  "glos": "vox",
  "voice": {
   "ref": "opowiadacz.wav",
   "styl": "amused storyteller, lively, fast-paced",
-  "tempo": 1.16
+  "tempo": 1.22
  },
  "voices": {
   "SG": {
    "ref": "sierzant.wav",
    "styl": "shouting angrily, booming drill sergeant",
-   "tempo": 1.15,
+   "tempo": 1.2,
    "kolor": "#ffa07a"
   },
   "SZ": {
    "ref": "mlody-spanikowany.wav",
    "styl": "confused, bewildered, fast",
-   "tempo": 1.12,
+   "tempo": 1.16,
    "kolor": "#9be8ff"
   }
  },
@@ -56,12 +56,29 @@
    "gap": 0.22
   },
   {
-   "id": "a1",
-   "say": "To się dzieje naprawdę. Zoo w Edynburgu.",
+   "id": "n1",
+   "who": "SZ",
+   "say": "A co on zrobił?",
    "cap": [
-    "TO SIĘ DZIEJE|*NAPRAWDĘ*",
-    "ZOO W *EDYNBURGU*"
-   ]
+    "A CO ON *ZROBIŁ?*"
+   ],
+   "gap": 0.1,
+   "styl": "whispering loudly, curious, naive"
+  },
+  {
+   "id": "n2",
+   "who": "SG",
+   "say": "Nic! I robi to świetnie!",
+   "cap": [
+    "*NIC!*",
+    "I ROBI TO|*ŚWIETNIE!*"
+   ],
+   "gain": 1,
+   "gap": 0.14,
+   "styl": "proud, loud, dead serious",
+   "tempo": 1.5,
+   "cisza": 0.07,
+   "check": "Nic! I robi to świetnie!"
   },
   {
    "id": "a2",
@@ -82,9 +99,10 @@
   },
   {
    "id": "b2",
-   "say": "Żołnierze wracają do zoo? Awans!",
+   "say": "Żołnierze wracają do zoo w Edynburgu? Awans!",
    "cap": [
-    "ŻOŁNIERZE WRACAJĄ?|*AWANS!*"
+    "WRACAJĄ DO ZOO|W EDYNBURGU?",
+    "*AWANS!*"
    ],
    "gap": 0.08,
    "styl": "amused, clear diction, then loud announcement"
