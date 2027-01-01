@@ -4,20 +4,20 @@
  "glos": "vox",
  "voice": {
   "ref": "opowiadacz.wav",
-  "styl": "amused storyteller, lively, fast-paced",
-  "tempo": 1.22
+  "styl": "amused storyteller, lively, clear natural phrasing",
+  "tempo": 1.13
  },
  "voices": {
   "SG": {
    "ref": "sierzant.wav",
    "styl": "shouting angrily, booming drill sergeant",
-   "tempo": 1.2,
+   "tempo": 1.15,
    "kolor": "#ffa07a"
   },
   "SZ": {
    "ref": "mlody-spanikowany.wav",
    "styl": "confused, bewildered, fast",
-   "tempo": 1.16,
+   "tempo": 1.1,
    "kolor": "#9be8ff"
   }
  },
@@ -27,11 +27,14 @@
    "who": "SG",
    "say": "Baczność! Idzie generał!",
    "cap": [
-    "BACZNOŚĆ!|IDZIE *GENERAŁ!*"
+    "BACZNOŚĆ!",
+    "IDZIE|*GENERAŁ!*"
    ],
    "gain": 2,
    "hot": 1,
-   "gap": 0.12
+   "gap": 0.12,
+   "calosc": 1,
+   "cisza": 0.35
   },
   {
    "id": "h2",
@@ -76,18 +79,19 @@
    "gain": 1,
    "gap": 0.14,
    "styl": "proud, loud, dead serious",
-   "tempo": 1.5,
-   "cisza": 0.07,
+   "calosc": 1,
+   "cisza": 0.35,
+   "tempo": 1.25,
    "check": "Nic! I robi to świetnie!"
   },
   {
    "id": "a2",
-   "say": "Stu sześćdziesięciu żołnierzy norweskiej gwardii. I jeden pingwin na przeglądzie.",
+   "say": "Stu sześćdziesięciu żołnierzy stoi przed nim na baczność.",
    "cap": [
-    "*160* ŻOŁNIERZY|NORWESKIEJ GWARDII",
-    "I JEDEN *PINGWIN*"
+    "*160* ŻOŁNIERZY",
+    "STOI PRZED NIM|*NA BACZNOŚĆ*"
    ],
-   "check": "160 żołnierzy norweskiej gwardii i jeden pingwin na przeglądzie"
+   "check": "160 żołnierzy stoi przed nim na baczność"
   },
   {
    "id": "b1",
@@ -99,28 +103,18 @@
   },
   {
    "id": "b2",
-   "say": "Żołnierze wracają do zoo w Edynburgu? Awans!",
+   "say": "Żołnierze wracają do zoo w Edynburgu, a on dostaje awans!",
    "cap": [
-    "WRACAJĄ DO ZOO|W EDYNBURGU?",
-    "*AWANS!*"
+    "ŻOŁNIERZE WRACAJĄ|DO ZOO W *EDYNBURGU*",
+    "A ON DOSTAJE|*AWANS!*"
    ],
    "gap": 0.08,
-   "styl": "amused, clear diction, then loud announcement"
-  },
-  {
-   "id": "b3",
-   "say": "Wracają znowu? Awans!",
-   "cap": [
-    "WRACAJĄ ZNOWU?|*AWANS!*"
-   ],
-   "gap": 0.08,
-   "styl": "amused, then even more triumphant announcement"
+   "styl": "amused, clear diction"
   },
   {
    "id": "b4",
-   "say": "Kapral! Potem sierżant! A w końcu... rycerz!",
+   "say": "Potem sierżant! A w końcu... rycerz!",
    "cap": [
-    "KAPRAL",
     "POTEM SIERŻANT",
     "W KOŃCU...|*RYCERZ!*"
    ],
@@ -172,12 +166,10 @@
   },
   {
    "id": "c1",
-   "say": "Rok dwa tysiące dwudziesty trzeci. Pingwin zostaje generałem.",
+   "say": "Pingwin zostaje generałem.",
    "cap": [
-    "ROK *2023*",
     "PINGWIN ZOSTAJE|*GENERAŁEM*"
    ],
-   "check": "Rok 2023. Pingwin zostaje generałem",
    "styl": "solemn epic announcement"
   },
   {
@@ -192,12 +184,11 @@
   },
   {
    "id": "d1",
-   "say": "Ale zaraz. On służy już ponad pięćdziesiąt lat.",
+   "say": "On służy już ponad pięćdziesiąt lat.",
    "cap": [
-    "ALE ZARAZ...",
     "ON SŁUŻY JUŻ|PONAD *50 LAT*"
    ],
-   "check": "Ale zaraz. On służy już ponad 50 lat",
+   "check": "On służy już ponad 50 lat",
    "styl": "suddenly suspicious, curious"
   },
   {
@@ -245,7 +236,10 @@
    "gain": -3,
    "gap": 0.5,
    "styl": "stern, quiet, clear diction",
-   "seed": 2
+   "seed": 2,
+   "calosc": 1,
+   "cisza": 0.35,
+   "tempo": 1.05
   },
   {
    "id": "e1",

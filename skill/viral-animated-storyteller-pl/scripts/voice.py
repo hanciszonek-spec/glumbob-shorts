@@ -48,30 +48,58 @@ def pitch(x,sr):
 def trim(x,sr):
     n=int(.01*sr);e=np.array([np.sqrt((x[i:i+n]**2).mean()) for i in range(0,len(x)-n,n)]);k=np.where(e>max(.012,e.max()*.035))[0]
     return x[max(0,k[0]*n-n):min(len(x),(k[-1]+4)*n)]
-def plik(P,l,g):
-    styl=l.get('styl',g.get('styl',''));return f"{P}/.takes/v{hashlib.sha1(f"{l['say']}|{g['ref']}|{styl}|{l.get('seed',1)}".encode()).hexdigest()[:16]}.npz",l.get('pitch',g.get('pitch',1)),l.get('tempo',g.get('tempo',1))
+PAUZA={'.':.30,'!':.26,'?':.34,'…':.42}   # cisza po zdaniu w środku kwestii; interpunkcja musi być słyszalna
+def zdania(t): return [q for q in re.split(r'(?<=[.!?…])\s+(?=[A-ZĄĆĘŁŃÓŚŹŻ])',t.strip()) if q]
+def pauza(z):
+    z=z.rstrip()
+    return PAUZA['…'] if z.endswith(('...','…')) else PAUZA['?'] if '?' in z[-2:] else PAUZA.get(z[-1],.2)
+def plik(P,zd,l,g):
+    k=hashlib.sha1(f"{zd}|{g['ref']}|{l.get('styl',g.get('styl',''))}|{l.get('seed',1)}".encode()).hexdigest()[:16];return f'{P}/.takes/w{k}.npz',f'{P}/.takes/v{k}'
 def takes(P,st,V,G):
-    # Model głosu i Whisper nie mieszczą się razem w pamięci: najpierw nagrania, potem ocena. Przerwane wznawia się od miejsca.
+    # Każde zdanie nagrywane osobno: ma własną intonację, a pauzę dodaje montaż. Model głosu i Whisper nie mieszczą się razem w pamięci,
+    # więc najpierw nagrania, potem ocena. Przerwane wznawia się od miejsca.
     import gc
     for tura in(st.get('proby',2),4):
         L=[]
         for l in st['lines']:
-            g={**V,**G.get(l.get('who'),{})};f=plik(P,l,g)[0]
-            if os.path.exists(f): continue
-            for k in range(tura):
-                r=f'{f[:-4]}-{k}.npz'
-                if not os.path.exists(r): x,sr=vox(P,l['say'],l.get('styl',g.get('styl','')),g['ref'],l.get('seed',1)*100+k);np.savez(r,x=trim(x,sr),sr=sr);print('nagrane',l['id'],k,flush=True)
-            L.append((l,f))
+            g={**V,**G.get(l.get('who'),{})};Z=[l['say']] if l.get('calosc') else zdania(l['say']);K=[l.get('check',l['say'])] if l.get('calosc') else zdania(l.get('check',l['say']))
+            for n,z in enumerate(Z):
+                f,v=plik(P,z,l,g)
+                if os.path.exists(f) or any(q[1]==f for q in L): continue
+                for k in range(tura):
+                    if not os.path.exists(f'{v}-{k}.npz'): x,sr=vox(P,z,l.get('styl',g.get('styl','')),g['ref'],l.get('seed',1)*100+k);np.savez(f'{v}-{k}.npz',x=trim(x,sr),sr=sr);print('nagrane',l['id'],n+1,'próba',k+1,flush=True)
+                L.append((z,f,v,K[n] if len(K)==len(Z) else z))
         if not L: return
         W=asr()
-        for l,f in L:
+        for z,f,v,wz in L:
             best=None
             for k in range(tura):
-                z=np.load(f'{f[:-4]}-{k}.npz');x=z['x'];sr=int(z['sr']);h=hear(W,x,sr);e=err(l.get('check',l['say']),h);m,s=pitch(x,sr);cps=len(norm(l['say']))/(len(x)/sr)
-                q=(round(e,1)+(.3 if cps<7 or cps>24 else 0),round(e,2)*10-min(s,4.5)*.5)   # najpierw zrozumiałość, potem żywa intonacja
-                if best is None or q<best[0]: best=(q,x,h,e)
-            if best[0][0]<=.1 or tura==4: np.savez(f,x=best[1],sr=sr,h=best[2],e=best[3])
+                q=np.load(f'{v}-{k}.npz');x=q['x'];sr=int(q['sr']);h=hear(W,x,sr);e=err(wz,h);m,s=pitch(x,sr);cps=len(norm(z))/(len(x)/sr)
+                py=.12 if ('?' in z and '?' not in h) else 0   # pytanie ma brzmieć jak pytanie
+                o=(round(e,1)+py+(.3 if cps<(5 if len(norm(z))<9 else 7) or cps>24 else 0),round(e,2)*10-min(s,4.5)*.5)
+                if best is None or o<best[0]: best=(o,x,h,e,py)
+            if best[0][0]<=.1 or tura==4: np.savez(f,x=best[1],sr=sr,h=best[2],e=best[3],py=best[4])
         del W;gc.collect()
+def sklej(P,l,g):
+    o=[];H=[];E=[];cz=[];t=0.;Z=[l['say']] if l.get('calosc') else zdania(l['say']);te=l.get('tempo',g.get('tempo',1));pt=l.get('pitch',g.get('pitch',1));zle=''
+    for n,z in enumerate(Z):
+        q=np.load(plik(P,z,l,g)[0]);x=q['x'];sr=int(q['sr'])
+        if pt!=1: x=resample_poly(x,100,round(100*pt)).astype(np.float32)
+        x=tempo(scisnij(x,sr,l.get('cisza',.22)),sr,te/pt);x=x/np.sqrt((x**2).mean())*.1;m=int(.005*sr);x[:m]*=np.linspace(0,1,m);x[-m:]*=np.linspace(1,0,m)
+        cz.append(t);o.append(x);t+=len(x)/sr;H.append(str(q['h']));E.append(float(q['e']))
+        if float(q['py']): zle+=' PYTANIE BEZ INTONACJI'
+        if n<len(Z)-1: p=l.get('pauza',pauza(z));o.append(np.zeros(int(p*sr),np.float32));t+=p
+    k=len(zdania(l['say']))-1
+    if l.get('calosc') and k>0:   # nagrane razem: początki zdań z najdłuższych cisz, żeby napisy i tak trafiały w słowa
+        x=o[0];m=int(.01*sr);e=np.array([np.sqrt((x[i:i+m]**2).mean()) for i in range(0,len(x)-m,m)]);b=e<max(.006,e.max()*.05);R=[];r=0
+        for i,q in enumerate(b):
+            if q: r+=1
+            else:
+                if r>3: R.append((r,i))
+                r=0
+        R=sorted(sorted(R,reverse=True)[:k],key=lambda q:q[1])
+        if len(R)==k: cz=[0.]+[i*.01 for _,i in R]
+    return np.concatenate(o),sr,' / '.join(H),max(E),cz,zle
 def run(P):
     st=json.load(open(P+'/story.json'));V=st.get('voice',{});sid=V.get('sid',5);base=V.get('speed',1.13)
     os.makedirs(P+'/.takes',exist_ok=True);T=W=None;out=[];bad=[]
@@ -80,10 +108,10 @@ def run(P):
     if X and not os.path.exists(C+'/vox/acoustic.gguf'): raise SystemExit('Brak VoxCPM2: uruchom scripts/setup_vox.sh (albo usuń "glos":"vox", żeby użyć Supertonic)')
     if X: takes(P,st,V,G)
     for l in st['lines']:
-        if X: f,pt,te=plik(P,l,{**V,**G.get(l.get('who'),{})})
+        if X: x,sr,h,e,cz,zle=sklej(P,l,{**V,**G.get(l.get('who'),{})})
         g={'sid':sid,'speed':base,**G.get(l.get('who'),{})};vs=g['sid'];pt=l.get('pitch',g.get('pitch',1))
         if not X: sp=l.get('speed',g['speed']);key=hashlib.sha1((f"{l['say']}|{vs}|{sp}|{l.get('hot')}"+(f"|{pt}" if pt!=1 else '')).encode()).hexdigest()[:16];f=f'{P}/.takes/{key}.npz'
-        if not os.path.exists(f):
+        if not X and not os.path.exists(f):
             if T is None: T=load();W=asr()
             best=None
             for k in range(8):
@@ -92,25 +120,23 @@ def run(P):
                 if best is None or q<best[0]: best=(q,x,h)
                 if k>=4 and best[0][0]<=.03: break
             np.savez(f,x=best[1],sr=sr,h=best[2],e=best[0][0])
-        z=np.load(f);x=z['x'];sr=int(z['sr'])
-        if X:
-            if pt!=1: x=resample_poly(x,100,round(100*pt)).astype(np.float32)
-            x=tempo(scisnij(x,sr,l.get('cisza',.16)),sr,te/pt)
-        flag='  <-- SPRAWDŹ' if float(z['e'])>.08 else ''
+        if not X: z=np.load(f);x=z['x'];sr=int(z['sr']);h=z['h'];e=float(z['e']);cz=[0.];zle=''
+        flag=('  <-- SPRAWDŹ' if e>.08 else '')+zle
         if flag: bad.append(l['id'])
-        print(f"{l['id']:>6} {len(x)/sr:5.2f}s błąd {float(z['e']):.2f} | {z['h']}{flag}",flush=True)
+        print(f"{l['id']:>6} {len(x)/sr:5.2f}s błąd {e:.2f} | {h}{flag}",flush=True)
         dr=l.get('drive',g.get('drive',0))
         if dr: x=np.tanh(x/np.abs(x).max()*dr)   # krzyk: lekkie przesterowanie
-        x=x/np.sqrt((x**2).mean())*.1*10**(l.get('gain',0)/20);n=int(.006*sr);x[:n]*=np.linspace(0,1,n);x[-n:]*=np.linspace(1,0,n);out.append(x)
+        x=x/np.sqrt((x**2).mean())*.1*10**(l.get('gain',0)/20);n=int(.006*sr);x[:n]*=np.linspace(0,1,n);x[-n:]*=np.linspace(1,0,n);out.append((x,cz))
     t=0.;L=[]
-    for l,x in zip(st['lines'],out):
-        d=len(x)/sr;L.append(dict(id=l['id'],start=round(t,3),end=round(t+d,3),x=x));t+=d+l.get('gap',.17)
+    for l,(x,cz) in zip(st['lines'],out):
+        d=len(x)/sr;L.append(dict(id=l['id'],start=round(t,3),end=round(t+d,3),zd=[round(t+q,3) for q in cz],x=x));t+=d+l.get('gap',.17)
     D=t-st['lines'][-1].get('gap',.17)+st.get('tail',.55);v=np.zeros(int(D*sr)+1);caps=[]
     for i,(l,q) in enumerate(zip(st['lines'],L)):
         k=int(q['start']*sr);x=q.pop('x');v[k:k+len(x)]+=x[:len(v)-k];cs=l.get('cap',[]);w=[len(re.sub(r'[*|]','',c['t'] if isinstance(c,dict) else c))+4 for c in cs]
         a=q['start'];nxt=L[i+1]['start'] if i+1<len(L) else min(D,q['end']+.3)
         for j,c in enumerate(cs):
-            b=nxt if j==len(cs)-1 else a+(q['end']-q['start'])*w[j]/sum(w)
+            b=nxt if j==len(cs)-1 else q['zd'][j+1] if len(q['zd'])==len(cs) else a+(q['end']-q['start'])*w[j]/sum(w)   # napis zmienia się razem ze zdaniem
+            if not (c['t'] if isinstance(c,dict) else c): a=b;continue   # pusty napis: tekst pokazuje scena
             kol=G.get(l.get('who'),{}).get('kolor')
             if kol: c={**(c if isinstance(c,dict) else {'t':c}),'c':kol}
             caps.append([round(a,3),round(b,3),c]);a=b

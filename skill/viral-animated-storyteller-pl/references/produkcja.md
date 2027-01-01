@@ -20,7 +20,7 @@ Licencja Apache-2.0, użycie komercyjne dozwolone. Gra emocje: krzyk, szept, iro
 
 ```json
 {"glos":"vox","tail":1.5,
- "voice":{"ref":"opowiadacz.wav","styl":"amused storyteller, lively, fast-paced","tempo":1.1},
+ "voice":{"ref":"opowiadacz.wav","styl":"amused storyteller, lively, clear natural phrasing","tempo":1.1},
  "voices":{"SG":{"ref":"sierzant.wav","styl":"shouting angrily, booming","tempo":1.05,"kolor":"#ffa07a"}},
  "lines":[{"id":"h1","who":"SG","say":"Baczność!","cap":["BACZNOŚĆ!"],"styl":"angry hushed whisper"}]}
 ```
@@ -44,6 +44,7 @@ Usta postaci: w scenes.js `usta()` zwraca 0-1 z głośności głosu, `kto()` daj
 - Jedna kwestia to jedno krótkie zdanie albo dwa bardzo krótkie. Dzięki temu cięcia trafiają co do klatki.
 - `cap`: `|` łamie wiersz, `*słowo*` robi żółte. Napis skraca kwestię, nie powtarza jej w całości. Położenie: `{"t":"TEKST","y":1480}`.
 - `hot` = okrzyk, `gain` w dB (szept -2, krzyk +2,5), `speed` poniżej 1 zwalnia przed puentą, `gap` to cisza po kwestii. Przed największym zwrotem daj 0,4-0,75 s ciszy.
+- **Interpunkcja.** Każde zdanie nagrywa się osobno i dostaje pauzę po znaku: kropka 0,30 s, wykrzyknik 0,26 s, pytajnik 0,34 s, wielokropek 0,42 s. Pisz normalne zdania ze znakami, po jednym napisie w `cap` na zdanie, a napisy zmienią się razem z lektorem. Nie skracaj filmu kosztem pauz ani tempem powyżej 1,15: wykreśl zdanie. Gdy bardzo krótki okrzyk („Nic!”) wychodzi niewyraźnie osobno, dodaj kwestii `"calosc":1` i `"cisza":0.35`: nagra się razem, z naturalną pauzą. „PYTANIE BEZ INTONACJI” w wyniku oznacza, że trzeba nagrać je ponownie (`seed`).
 - `check`: tekst do porównania, gdy zapis fonetyczny w `say` różni się od pisowni.
 - Kwestia oznaczona „SPRAWDŹ” ma niewyraźną wymowę. Zmień szyk lub słowo. Ujęcia są zapamiętane, więc zmiana jednej kwestii nie nagrywa reszty.
 
@@ -66,7 +67,8 @@ Zasady rysowania:
 - Najpierw jedna funkcja na bohatera, z parametrami miny, spojrzenia i pozy. Dopiero potem sceny.
 - Coś zawsze się rusza: oddech, oczy, chód, opad, kamera.
 - Mieszaj plany: zbliżenie oczu, cały plan, widok z góry, ciemność z jednym światłem, licznik, mapa, przekrój. Ten sam plan najwyżej dwa razy z rzędu.
-- Mocny moment: zmiana całego tła + wstrząs kamery 10-15 + `burst` albo uderzenie dźwięku.
+- Mocny moment: zmiana całego tła + `burst` albo uderzenie dźwięku. Wstrząs kamery: najwyżej 4 piksele, do 0,3 s, jeden lub dwa razy w filmie, nigdy w pierwszych 3 sekundach i nigdy sterowany głosem (silnik to ogranicza).
+- **Bez dubli.** Tekst w rysunku (`txt`, `burst`) nie może powtarzać słów ani liczb z napisu na dole. Albo pokazuje go scena (wtedy napis w `cap` ustaw na `""`), albo napis. `podglad` wypisuje duble, a `film` zatrzymuje się, dopóki są.
 - Bez losowości spoza `R`, bo każda klatka jest rysowana osobno.
 - Usuń z szablonu lampę i sąsiada.
 

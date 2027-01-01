@@ -24,6 +24,8 @@ def podglad(P,ts):
         for _,a,z in inf: ts+=[a+(z-a)*.35,a+(z-a)*.9]
     d=P+'/.k';shutil.rmtree(d,ignore_errors=True);os.makedirs(d)
     for i,t in enumerate(ts): open(f'{d}/{i:03}.jpg','wb').write(b.shot(t))
+    du=b.g.evaluate('dubel()')
+    if du: print('DUBEL NAPISÓW (usuń tekst ze sceny albo daj pusty napis):',du)
     b.close();n=min(5 if fmt(P)=='16:9' else 8,len(ts));subprocess.run(['ffmpeg','-y','-loglevel','error','-i',d+'/%03d.jpg','-vf',f'scale=250:-1,tile={n}x{-(-len(ts)//n)}:padding=4','-frames:v','1',P+'/podglad.jpg'],check=True)
     print('Sceny:',[(i,round(a,1),round(z-a,1)) for i,a,z in inf]);dl=[i for i,a,z in inf if z-a>7]
     if dl: print('Za długie sceny (>7 s), dodaj zmianę obrazu:',dl)
@@ -40,7 +42,8 @@ def part(P,a,z,o):
 def film(P):
     import sound,voice,numpy as np
     if os.path.getmtime(P+'/story.json')>os.path.getmtime(P+'/timing.json'): print('story.json jest nowszy od nagrania: nagrywam głos od nowa');voice.run(P)
-    page(P);b=Br('file://'+os.path.abspath(P+'/film.html'));inf=b.g.evaluate('info()');b.close()
+    page(P);b=Br('file://'+os.path.abspath(P+'/film.html'));inf=b.g.evaluate('info()');du=b.g.evaluate('dubel()');b.close()
+    if du: sys.exit('STOP, DUBEL NAPISÓW: '+str(du)+'. Ten sam tekst jest na dole i w rysunku. Usuń go ze sceny albo ustaw pusty napis "" w cap.')
     q=json.load(open(P+'/cues.json')) if os.path.exists(P+'/cues.json') else {}
     q['scenes']=[i for i,_,_ in inf[1:]];json.dump(q,open(P+'/cues.json','w'),ensure_ascii=False,indent=1);sound.run(P)
     D=json.load(open(P+'/timing.json'))['dur'];N=int(D*30);k=max(1,os.cpu_count() or 2);ps=[]

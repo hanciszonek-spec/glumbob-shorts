@@ -12,7 +12,8 @@ function po(P,f,s,w,cls=1){c.beginPath();P.forEach((q,i)=>i?(q.length==2?c.lineT
 function at(x,y,s,f,r=0,sx=1){c.save();c.translate(x,y);c.rotate(r);c.scale(s*sx,s);f();c.restore()}
 function gr(y0,y1,...st){const g=c.createLinearGradient(0,y0,0,y1);st.forEach((q,i)=>g.addColorStop(i/(st.length-1),q));return g}
 function bg(...st){c.fillStyle=st.length>1?gr(0,H,...st):st[0];c.fillRect(-400,-400,W+800,H+800)}
-function txt(s,x,y,z,f='#fff',st=1,al='center'){c.font=z+'px An';c.textAlign=al;c.textBaseline='alphabetic';if(st){c.strokeStyle=INK;c.lineWidth=z*.2;c.lineJoin='round';c.strokeText(s,x,y)}c.fillStyle=f;c.fillText(s,x,y)}
+let NAP=0,SCT=[];const slowa=s=>String(s).toUpperCase().replace(/[^0-9A-ZĄĆĘŁŃÓŚŹŻ ]/g,' ').split(/\s+/).filter(w=>w.length>1);
+function txt(s,x,y,z,f='#fff',st=1,al='center'){if(!NAP)SCT.push(s);c.font=z+'px An';c.textAlign=al;c.textBaseline='alphabetic';if(st){c.strokeStyle=INK;c.lineWidth=z*.2;c.lineJoin='round';c.strokeText(s,x,y)}c.fillStyle=f;c.fillText(s,x,y)}
 function vig(a=.5){const g=c.createRadialGradient(CX,CY,500,CX,CY,1250);g.addColorStop(0,'#0000');g.addColorStop(1,`rgba(10,6,24,${a})`);c.fillStyle=g;c.fillRect(-400,-400,W+800,H+800)}
 function eye(x,y,r,o={}){el(x,y,r,r*(o.open??1),o.white||'#fff6da',o.line&&INK,r*.16);if((o.open??1)>.25)el(x+(o.look||0)*r*.4,y+(o.lookY||0)*r*.4,r*.45,r*.48,o.iris||INK);if(o.angry)po([[x-r*1.4,y-r*1.1],[x+r*1.4,y-r*.4],[x+r*1.4,y-r*1.1],[x-r*1.4,y-r*1.8]],o.brow||INK)}
 // dymek okrzyku; k = postęp pojawiania 0..1
@@ -39,10 +40,13 @@ function caps(t){const q=T.caps.find(q=>t>=q[0]&&t<q[1]);if(!q)return;const o=ty
   l.forEach((w,j)=>{const k=a<.05?1:p(t,a+n*sp,a+n*sp+.13);n++;if(k>0)at(x+ws[j]/2,y,.7+.3*back(k),()=>txt(w[0],0,0,z,w[1]?Y:(o.c||'#fff')));x+=ws[j]+g})})}
 function shot(t){t=Math.min(t,T.dur-.001);NOW=t;c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.fillStyle='#000';c.fillRect(0,0,W,H);
  let i=SCN.length-1;while(i>0&&ST(SCN[i].id)>t)i--;const s=SCN[i],s0=i?ST(s.id):0,s1=i+1<SCN.length?ST(SCN[i+1].id):T.dur,u=t-s0;
- c.save();const[z=1,cx=CX,cy=CY,sh=0]=s.cam(u,s1-s0,id=>ST(id)-s0);c.translate(CX+Math.sin(t*61)*sh,CY+Math.cos(t*47)*sh);c.scale(z,z);c.translate(-cx,-cy);s.draw(u,s1-s0,id=>ST(id)-s0);c.restore();vig();if(s.over){c.save();s.over(u,s1-s0);c.restore()}
- if(i&&u<.1){c.fillStyle=`rgba(255,244,220,${.5*(1-u/.1)})`;c.fillRect(0,0,W,H)}caps(t);return document.getElementById('c').toDataURL('image/jpeg',.93).slice(23)}
+ c.save();const[z=1,cx=CX,cy=CY,sh=0]=s.cam(u,s1-s0,id=>ST(id)-s0);const w=t<3?0:Math.min(sh,4);c.translate(CX+Math.sin(t*61)*w,CY+Math.cos(t*47)*w);c.scale(z,z);c.translate(-cx,-cy);s.draw(u,s1-s0,id=>ST(id)-s0);c.restore();vig();if(s.over){c.save();s.over(u,s1-s0);c.restore()}
+ if(i&&u<.1){c.fillStyle=`rgba(255,244,220,${.22*(1-u/.1)})`;c.fillRect(0,0,W,H)}NAP=1;caps(t);NAP=0;return document.getElementById('c').toDataURL('image/jpeg',.93).slice(23)}
 window.info=()=>SCN.map((s,i)=>[s.id,i?ST(s.id):0,i+1<SCN.length?ST(SCN[i+1].id):T.dur]);
 window.ready=document.fonts.load('80px An','ŻĄĘ').then(()=>1);
 
 // miniatura: scenes.js definiuje window.thumb=()=>{...} w układzie 1920x1080
 window.mini=()=>{c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;thumb();return document.getElementById('c').toDataURL('image/jpeg',.9).slice(23)};
+
+// dubel(): słowa, które w tej samej chwili są i w napisie na dole, i w rysunku sceny
+window.dubel=()=>{const o={};for(let t=.05;t<T.dur;t+=.2){SCT=[];shot(t);const q=T.caps.find(q=>t>=q[0]&&t<q[1]);if(!q)continue;const n=slowa((typeof q[2]=='string'?q[2]:q[2].t).replace(/[*|]/g,' ')),r=SCT.flatMap(slowa);const d=[...new Set(r.filter(w=>n.includes(w)))];if(d.length){const k=d.join(' ');(o[k]=o[k]||[]).push(+t.toFixed(1))}}return Object.entries(o).map(([k,v])=>k+' ('+v[0]+'-'+v[v.length-1]+' s)')};

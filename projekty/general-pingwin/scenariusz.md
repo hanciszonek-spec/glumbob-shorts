@@ -29,19 +29,30 @@ Pingwin awansuje za samą obecność, szeregowy nie awansuje za nic. Trzy stopni
 - Zoo w Edynburgu: https://www.edinburghzoo.org.uk/news/sir-nils-olav-promoted-edinburgh-zoo
 - Zmyślone: sierżant, szeregowy i wszystkie ich kwestie. Awanse nie następowały przy każdej wizycie jedna po drugiej, film je skraca.
 
-## Sceny
-| Scena | Kto | Kwestia | Obraz |
-|---|---|---|---|
-| h1 | Sierżant | Baczność! Idzie generał! | krzyk w kadr, na gwardię pada ogromny cień |
-| h2 | Szeregowy | Przecież to pingwin. | zza sierżanta wychodzi mały pingwin w czapce |
-| h3 | Sierżant | Generał pingwin! | krzyk w twarz szeregowego |
-| n1–n2 | Dialog | A co on zrobił? / Nic! I robi to świetnie! | pingwin w blasku medali |
-| a2 | Opowiadacz | 160 żołnierzy norweskiej gwardii. I jeden pingwin na przeglądzie. | tłum, szpaler |
-| b1–b4 | Opowiadacz | Pierwszy stopień w 1972. Żołnierze wracają do zoo w Edynburgu? Awans! Wracają znowu? Awans! Kapral! Potem sierżant! A w końcu... rycerz! | schody kariery, miecz |
-| b5–b8 | Dialog | Jaki rycerz?! / Król się zgodził! / A mój awans? / A połkniesz całego śledzia? | zbliżenie, dokument „TAK!”, śledź |
-| c1–c2 | Opowiadacz | Rok 2023. Pingwin zostaje generałem. Za co? Świeci przykładem dla innych pingwinów. | fajerwerki, podziw pingwinów |
-| d1–d5 | Wszyscy | On służy już ponad 50 lat. / To ile on ma lat? / To już trzeci pingwin. To samo imię. Ten sam stopień. / Czyli on to odziedziczył? / Ciszej! Generał śpi. | tablica, trzy portrety, noc |
-| e1 | Szeregowy | Panie sierżancie... A jak się zostaje pingwinem? | cięcie: szeregowy w stroju pingwina, pętla |
+## Tekst (wersja 3)
+- h1 Sierżant: Baczność! Idzie generał!
+- h2 Szeregowy: Przecież to pingwin.
+- h3 Sierżant: Generał pingwin!
+- n1 Szeregowy: A co on zrobił?
+- n2 Sierżant: Nic! I robi to świetnie!
+- a2 Opowiadacz: Stu sześćdziesięciu żołnierzy stoi przed nim na baczność.
+- b1 Opowiadacz: Pierwszy stopień dostał w siedemdziesiątym drugim.
+- b2 Opowiadacz: Żołnierze wracają do zoo w Edynburgu, a on dostaje awans!
+- b4 Opowiadacz: Potem sierżant! A w końcu... rycerz!
+- b5 Szeregowy: Jaki rycerz?!
+- b6 Sierżant: Król się zgodził!
+- b7 Szeregowy: A mój awans?
+- b8 Sierżant: A połkniesz całego śledzia?
+- c1 Opowiadacz: Pingwin zostaje generałem.
+- c2 Opowiadacz: Za co? Świeci przykładem dla innych pingwinów.
+- d1 Opowiadacz: On służy już ponad pięćdziesiąt lat.
+- d2 Szeregowy: To ile on ma lat?
+- d3 Opowiadacz: To już trzeci pingwin. To samo imię. Ten sam stopień.
+- d4 Szeregowy: Czyli on to odziedziczył?
+- d5 Sierżant: Ciszej! Generał śpi.
+- e1 Szeregowy: Panie sierżancie... A jak się zostaje pingwinem?
 
-## Wersja 2 (1 stycznia)
-Usunięty reset „To się dzieje naprawdę. Zoo w Edynburgu” z 5. sekundy. W jego miejscu pytanie i żart. Miejsce pada dopiero ok. 15. sekundy. W hooku zmiana kadru przed 1. sekundą. Tytuł nie zdradza pingwina.
+Finał bez słów: szeregowy w stroju pingwina, pętla do „Baczność!”.
+
+## Zmiany
+Wersja 2: usunięty reset z 5. sekundy, nowy tytuł. Wersja 3: bez zdublowanych napisów, każde zdanie z pauzą, bez drżenia ekranu na początku.

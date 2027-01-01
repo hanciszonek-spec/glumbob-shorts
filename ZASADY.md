@@ -32,6 +32,7 @@ Hania zleciła stałą analizę i ulepszanie. Zrób to przed wyborem tematu:
 - Tytuł po polsku, z pierwszymi słowami zrozumiałymi dla Polaka, bez samych hashtagów i bez angielskich tagów.
 - Historia grana przez postacie z charakterem, a nie wykład lektora. Żart rośnie co najmniej trzy razy.
 - Głos: VoxCPM2 z assets/glosy, wskazówki aktorskie osobno dla ważnych kwestii. Opowiadacz (opowiadacz.wav) jest stały.
+- Uwagi Hani (1 stycznia), nie mogą się powtórzyć: zdublowane napisy, lektor czytający bez interpunkcji, trzęsący się ekran na początku. Przed oddaniem obejrzyj klatkę z każdej kwestii, sprawdź, że `film` nie zgłosił dubli i pytań bez intonacji, i przeczytaj napisy razem z tekstem lektora.
 - Ruch ust zgodny z głosem, kolor napisu przypisany do postaci.
 - Koncept kanału zmienia tylko Hania. Propozycje zapisuj w raporcie, nie wprowadzaj ich bez jej zgody.
 - Przed oddaniem wypisz trzy najsłabsze rzeczy i popraw je. Dopiero potem oceń film.
