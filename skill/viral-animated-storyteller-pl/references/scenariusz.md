@@ -10,11 +10,20 @@
 | 35-52 s | Kulminacja. Fakt, który odwraca założenie z początku |
 | 52-65 s | Finał. Puenta, ironia albo szczegół, po którym chce się obejrzeć od nowa |
 
-45-65 sekund to około 115-150 słów. Krótsza historia jest lepsza od naciągniętej.
+Celuj w 35-45 sekund. Krótsza historia jest lepsza od naciągniętej.
+
+## Dialog i humor
+
+- Najlepiej 2-3 postacie z różnym charakterem, które czegoś od siebie chcą. Lektor mówi tylko fakty, których postacie nie mogą powiedzieć naturalnie.
+- Jedna oś żartu, która rośnie co najmniej trzy razy i wraca w puencie. Postać reaguje na absurd, a nie tłumaczy go.
+- Kwestia dialogu: 2-6 słów. Kto mówi, musi być jasne z obrazu, głosu i koloru napisu.
+- Zmyślony jest tylko dialog, nigdy fakt. W opisie dodaj „Dialogi są żartem”.
+- Skreśl każdą kwestię, po której nie zmienia się sytuacja. Obcy widz powinien uśmiechnąć się co najmniej trzy razy.
+- Puenta wizualna jest mocniejsza od powiedzianej. Ostatnia klatka powinna prowadzić do pierwszej.
 
 ## Hook
 
-Napisz pięć wersji, każdą innym sposobem, i wybierz najlepszą:
+Obraz i głos muszą zadziałać w 1-2 sekundy, bez przedstawiania kanału. Hook obiecuje tę historię, ale nie zdradza puenty. Napisz pięć wersji, każdą innym sposobem, i wybierz najlepszą:
 
 - skutek przed przyczyną,
 - zwykły człowiek i niezwykła liczba,

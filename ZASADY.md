@@ -14,10 +14,18 @@ Kanał: prawdziwe historie i zaskakujące wyjaśnienia, po polsku, z humorem i g
 - **C. Świeże odkrycie albo eksperyment** (ćwierć): najlepiej z ostatniego miesiąca.
 
 ## Testy w styczniu 2027 (zmieniaj jedną rzecz naraz, notuj w TEMATY.md)
-1. Długość: 35–45 s kontra 55–65 s.
+1. Dialog 2–3 postaci kontra sam opowiadacz (długość 35–45 s stała).
 2. Hook: pytanie do widza kontra zdanie, które brzmi niemożliwie.
 3. Godzina: tygodnie nieparzyste (ISO) 16:00, parzyste 19:00.
-4. Narracja: opowiadacz kontra bohater mówiący w 1. osobie.
+4. Zakończenie: pętla kontra pytanie do widza.
+
+## Standard jakości od 1 stycznia 2027
+- Pięć hooków, wybór z uzasadnieniem w scenariusz.md. Obraz i głos działają w 1–2 s.
+- Historia grana przez postacie z charakterem, a nie wykład lektora. Żart rośnie co najmniej trzy razy.
+- Głos: VoxCPM2 z assets/glosy, wskazówki aktorskie osobno dla ważnych kwestii. Opowiadacz (opowiadacz.wav) jest stały.
+- Ruch ust zgodny z głosem, kolor napisu przypisany do postaci.
+- Koncept kanału zmienia tylko Hania. Propozycje zapisuj w raporcie, nie wprowadzaj ich bez jej zgody.
+- Przed oddaniem wypisz trzy najsłabsze rzeczy i popraw je. Dopiero potem oceń film.
 
 ## Twarde reguły
 - Fakty z co najmniej dwóch wiarygodnych źródeł, linki w scenariusz.md. Nic wymyślonego. Fikcję zawsze oznaczaj jako fikcję.

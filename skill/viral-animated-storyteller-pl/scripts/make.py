@@ -47,7 +47,7 @@ def film(P):
     for j in range(k): ps.append(subprocess.Popen([sys.executable,__file__,'_part',P,str(N*j//k),str(N*(j+1)//k),f'{P}/.p{j}.mp4']))
     if any([x.wait() for x in ps]): sys.exit('Render nie powiódł się')
     open(P+'/.l','w').write(''.join(f"file '.p{j}.mp4'\n" for j in range(k)));out=P+'/'+re.sub(r'[^\w-]+','_',json.load(open(P+'/story.json'))['title']).strip('_')+'.mp4'
-    fl=f"[2:a]aresample=48000,pan=stereo|c0=c0|c1=c0,highpass=f=75,loudnorm=I=-15:TP=-2,aresample=48000,apad=whole_dur={D},asplit[v][k];[1:a]aresample=48000,volume=0.55[s];[s][k]sidechaincompress=threshold=0.03:ratio=5:attack=15:release=220[d];[v][d]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5,aresample=48000[a]"
+    fl=f"[2:a]aresample=48000,pan=stereo|c0=c0|c1=c0,highpass=f=75,loudnorm=I=-15:TP=-2,aresample=48000,apad=whole_dur={D},asplit[v][k];[1:a]aresample=48000,volume=0.55[s];[s][k]sidechaincompress=threshold=0.03:ratio=5:attack=15:release=220[d];[v][d]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5,aresample=48000,alimiter=limit=0.78:level=false[a]"
     subprocess.run(['ffmpeg','-y','-loglevel','error','-f','concat','-safe','0','-i',P+'/.l','-i',P+'/sfx.wav','-i',P+'/vo.wav','-filter_complex',fl,'-map','0:v','-map','[a]','-c:v','copy','-c:a','aac','-b:a','192k','-t',str(N/30),'-movflags','+faststart',out],check=True)
     if os.path.getsize(out)>90e6:   # limit pliku na GitHubie to 100 MB
         kb=int(84e6*8/1000/(N/30))-192;t=P+'/.maly.mp4'

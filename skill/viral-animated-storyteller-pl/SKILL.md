@@ -1,6 +1,6 @@
 ---
 name: viral-animated-storyteller-pl
-description: Tworzy gotowe polskie YouTube Shorts 45-65 s - animowane 2D, absurdalne, niepokojące, prawdziwe historie z lektorem, dużymi napisami i dźwiękiem. Użyj, gdy pada "nowy Short", "zrób Shorta", "kolejna historia", "film jak Wrony i maska", "pomysły na Shorty" lub prośba o scenariusz animowanej opowieści po polsku. Nie do skeczy 3D z Martą i babcią ani do długich filmów.
+description: Tworzy gotowe polskie YouTube Shorts 35-45 s - animowane 2D, absurdalne, niepokojące, prawdziwe historie z lektorem, dużymi napisami i dźwiękiem. Użyj, gdy pada "nowy Short", "zrób Shorta", "kolejna historia", "film jak Wrony i maska", "pomysły na Shorty" lub prośba o scenariusz animowanej opowieści po polsku. Nie do skeczy 3D z Martą i babcią ani do długich filmów.
 ---
 
 # Viral Animated Storyteller PL
@@ -47,6 +47,8 @@ Sprawdź na YouTube Shorts po polsku, czy temat nie jest już ograny. Trendy i p
 
 ## Różnorodność
 
+Wzorem jakości jest projekty/general-pingwin/ w repozytorium (dialogi, głosy, usta, pętla). Nie powtarzaj z niego wojska, pingwinów, awansów ani przebrania w finale.
+
 Każdy film ma inny rodzaj bohatera, inny mechanizm zwrotu, inny żart i inną paletę kolorów niż poprzednie. Zanim wybierzesz temat, przejrzyj wcześniejsze filmy z tej rozmowy i z zapisanych notatek, jeśli są.
 
 Już wykorzystane: „Wrony i maska” (Seattle, badanie wron; bohaterowie: ptaki; zwrot: uraza przekazywana dzieciom; finał: „ktoś z twoją twarzą”). Nie wracaj do wron, masek, obrączek, plakatu „poszukiwany”, siatki 47 postaci ani zwrotu do widza spod bloku.
@@ -69,7 +71,7 @@ Film „Wrony i maska” to wzór języka, a nie materiał do kopiowania. Rysuj 
 
 Jeden film MP4, a w odpowiedzi krótko:
 
-- tytuł (plus 2 zapasowe), opis ze źródłem i podpisem „Głos: AI (Supertonic 3)”, 3 hashtagi, przypięty komentarz, każdy w osobnym bloku do skopiowania,
+- tytuł (plus 2 zapasowe), opis ze źródłem i podpisem „Głos: AI (VoxCPM2)”, 3 hashtagi, przypięty komentarz, każdy w osobnym bloku do skopiowania,
 - źródła faktów z linkami,
 - oceny 1-10 z jednym zdaniem o najsłabszym punkcie,
 - realistyczny potencjał: niski, średni albo wysoki, z powodem. Nigdy nie obiecuj viralu.
@@ -81,7 +83,11 @@ Nie dołączaj długiego opisu tego, jak powstał film.
 ## Kontrola przed oddaniem
 
 - [ ] Każdy fakt w narracji ma źródło. Legenda jest nazwana legendą.
-- [ ] Długość 45-65 s, chyba że historia jest gęsta i lepsza krótsza. Nie rozciągaj.
+- [ ] Długość 35-45 s. Dłużej tylko, gdy każda sekunda coś zmienia.
+- [ ] Pięć hooków spisanych w scenariusz.md, z powodem wyboru.
+- [ ] Co najmniej dwa różne głosy albo świadomy powód, dlaczego jeden. Usta ruszają się tylko u mówiącej postaci.
+- [ ] Trzy stopnie eskalacji żartu i puenta, której nie da się zgadnąć w połowie.
+- [ ] Żadnego odcinka dłuższego niż 3 s bez zmiany obrazu, akcji albo informacji.
 - [ ] Pierwszy kadr i pierwsze zdanie działają bez dźwięku i bez kontekstu.
 - [ ] Obejrzany `podglad.jpg`: nic nie zasłania bohatera, napisy czytelne, brak pustych kadrów, bohater spójny.
 - [ ] „CO SŁYCHAĆ W FILMIE” zgadza się ze scenariuszem. Niewyraźne słowo zamień na inne.

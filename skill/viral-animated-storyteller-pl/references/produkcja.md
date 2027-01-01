@@ -3,7 +3,8 @@
 Wszystko działa lokalnie i za darmo. `S` to katalog tego skilla.
 
 ```
-bash S/scripts/setup.sh                      # raz na sesję: głos i kontrola wymowy z npm
+bash S/scripts/setup.sh                      # raz na sesję: kontrola wymowy i głos zapasowy z npm
+bash S/scripts/setup_vox.sh                  # raz na sesję: główny głos VoxCPM2 (3,5 GB, ok. 5 min)
 python3 S/scripts/make.py nowy FILM          # nowy katalog z szablonem
 python3 S/scripts/make.py glos FILM          # lektor + dokładne czasy
 python3 S/scripts/make.py podglad FILM       # podglad.jpg: 2 kadry na scenę
@@ -12,6 +13,26 @@ python3 S/scripts/make.py film FILM          # dźwięk, render, miks, kontrola 
 ```
 
 Kolejność: `story.json` → `glos` → `scenes.js` → `podglad`, popraw, powtórz → `cues.json` → `film`. Pełny render rób raz, po obejrzeniu podglądu. Trwa zwykle 1-3 minuty, więc ustaw długi limit czasu.
+
+## Głos główny: VoxCPM2
+
+Licencja Apache-2.0, użycie komercyjne dozwolone. Gra emocje: krzyk, szept, ironię. W story.json:
+
+```json
+{"glos":"vox","tail":1.5,
+ "voice":{"ref":"opowiadacz.wav","styl":"amused storyteller, lively, fast-paced","tempo":1.1},
+ "voices":{"SG":{"ref":"sierzant.wav","styl":"shouting angrily, booming","tempo":1.05,"kolor":"#ffa07a"}},
+ "lines":[{"id":"h1","who":"SG","say":"Baczność!","cap":["BACZNOŚĆ!"],"styl":"angry hushed whisper"}]}
+```
+
+- `ref`: próbka głosu postaci z assets/glosy albo z katalogu filmu. Ta sama próbka = ten sam głos w każdym filmie. Opowiadacz jest stały, to głos kanału.
+- `styl`: wskazówka aktorska po angielsku, osobna dla każdej ważnej kwestii. Nie zostawiaj całego filmu na jednym stylu.
+- `tempo` przyspiesza bez zmiany wysokości, `pitch` zmienia wysokość, `seed` w kwestii daje nowe nagranie tego samego tekstu. `kolor` barwi napisy postaci.
+- Nowa postać: `voxcpm2-cli --cpu --seed N -t "(opis głosu po angielsku)Dwa, trzy polskie zdania." -o probka.wav base.gguf acoustic.gguf`, 3 wersje, wybierz zrozumiałą i wyrazistą. Opisuj wymyśloną postać. Nigdy nie klonuj głosu prawdziwej osoby.
+- Liczenie: ok. 30-50 s na jedno nagranie kwestii, film zwykle 25-45 minut. Uruchamiaj `glos` w tle (nohup) i sprawdzaj log; przerwane wznawia się samo. Nie uruchamiaj wtedy renderu, bo zabraknie pamięci.
+- Gdy setup_vox.sh nie działa (zablokowany huggingface.co), usuń `"glos":"vox"`, użyj `sid` z Supertonic i napisz o tym Hani.
+
+Usta postaci: w scenes.js `usta()` zwraca 0-1 z głośności głosu, `kto()` daje id trwającej kwestii. Otwieraj usta tylko mówiącej postaci.
 
 ## story.json
 
@@ -26,7 +47,7 @@ Kolejność: `story.json` → `glos` → `scenes.js` → `podglad`, popraw, powt
 - `check`: tekst do porównania, gdy zapis fonetyczny w `say` różni się od pisowni.
 - Kwestia oznaczona „SPRAWDŹ” ma niewyraźną wymowę. Zmień szyk lub słowo. Ujęcia są zapamiętane, więc zmiana jednej kwestii nie nagrywa reszty.
 
-Głosy (`sid`): 5 męski żywy (domyślny) · 9 męski niski · 7 męski spokojny · 0 kobiecy · 1 kobiecy wysoki. Głos domyślny zostaje, dopóki użytkownik nie wybierze innego. Model Supertonic 3 ma licencję OpenRAIL-M, która dopuszcza użycie komercyjne. Bez podszywania się pod kogokolwiek.
+Głos zapasowy Supertonic (`sid`): 5 męski żywy (domyślny) · 9 męski niski · 7 męski spokojny · 0 kobiecy · 1 kobiecy wysoki. Głos domyślny zostaje, dopóki użytkownik nie wybierze innego. Model Supertonic 3 ma licencję OpenRAIL-M, która dopuszcza użycie komercyjne. Bez podszywania się pod kogokolwiek.
 
 ## scenes.js
 
@@ -73,5 +94,6 @@ Zasady rysowania:
 - Napisy w poziomie leżą na y≈920–1000. Bohatera trzymaj między y 80 a 860; `body()` ma ok. 800 px, więc zwykle skala 0.7–0.9 i stopy na y≈1000.
 - Zmiana obrazu co 3–6 s, co 60–90 s nowy rozdział z inną paletą. Ta sama scena nie może wrócić bez zmiany.
 - `python3 make.py miniatura KATALOG`: rysuje `window.thumb` z pliku `miniatura.js` (układ 1920×1080) i zapisuje `miniatura.jpg` 1280×720. Zasada: jedna wielka twarz lub przedmiot, 2–4 słowa, mocny kontrast, czytelne przy szerokości 160 px. Prawy dolny róg zostaje pusty (tam YouTube pokazuje czas).
+- Głos: ten sam opowiadacz VoxCPM2, ale z `"proby":1` w story.json. Minuta narracji liczy się ok. 15 minut, więc nagrywaj w tle i w etapie 2.
 - `podglad` przy długim filmie wywołuj z wybranymi sekundami, po ok. 20 klatek naraz.
 - Film powyżej 90 MB zmniejsza się sam (limit GitHuba to 100 MB). Renderuj z limitem czasu 600000 ms, a dłuższe filmy w tle.

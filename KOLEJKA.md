@@ -8,7 +8,6 @@ Status: `do sprawdzenia` = pomysł, fakty trzeba potwierdzić przed scenariuszem
 | C | Dziki kot z Boliwii (Leopardus tilcayo) | Rodzina rok trzymała w domu kotka. To był nieznany nauce gatunek. | jedno źródło: ZME Science 12.2026, znajdź drugie |
 | A | Dlaczego śnieg skrzypi pod butem | Dźwięk to pękające kryształy; przy odwilży cisza | do sprawdzenia |
 | A | Dlaczego mózg ukrywa przed Tobą nos | Widzisz go cały czas i nie wiesz | do sprawdzenia |
-| B | Pingwin Nils Olav | Pingwin ma stopień wojskowy i przegląd wart | do sprawdzenia |
 | A | Dlaczego druga kolejka zawsze idzie szybciej | Matematyka, nie pech | do sprawdzenia |
 | C | Pająk, który udaje trupa z grzybem (Taczanowskia waska) | Martwy pająk. Dotykasz go, a on ucieka | jedno źródło: ZME Science 12.2026, znajdź drugie |
 | A | Przycisk zamykania drzwi w windzie | Naciskasz go od lat. Czy w ogóle działa? | do sprawdzenia, sytuacja w Polsce osobno |
