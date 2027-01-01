@@ -29,9 +29,9 @@ Hooki to propozycje. Jeśli źródła ich nie potwierdzą, przepisz je. „Widz�
 
 | Temat roboczy | Stawka | Status |
 |---|---|---|
-| Budzisz się i niczego nie możesz zapomnieć | kłótnia z bliską osobą, która nigdy nie blaknie | do sprawdzenia, plan: 17 stycznia |
-| Budzisz się i nie rozpoznajesz żadnej twarzy | mama stoi w drzwiach, a ty pytasz, kim jest | do sprawdzenia, plan: 31 stycznia |
-| Budzisz się i nie czujesz strachu | najlepszy dzień życia, aż ktoś bierze z ciebie przykład | do sprawdzenia, plan: luty |
+| Budzisz się i nie czujesz strachu | najlepszy dzień życia, aż ktoś bliski bierze z ciebie przykład | do sprawdzenia, plan: 17 stycznia (kolejność wybrała Hania) |
+| Budzisz się i niczego nie możesz zapomnieć | kłótnia z bliską osobą, która nigdy nie blaknie | do sprawdzenia, plan: 31 stycznia |
+| Budzisz się i nie rozpoznajesz żadnej twarzy | mama stoi w drzwiach, a ty pytasz, kim jest | do sprawdzenia, plan: luty |
 | Budzisz się i nie potrafisz skłamać | święta z rodziną | do sprawdzenia, plan: luty |
 
 Cel dla długich filmów: w 30. sekundzie zostaje co najmniej 60% widzów, średnio obejrzane co najmniej 40%, klikalność miniatury co najmniej 4%. To cele robocze, nie progi YouTube. Po dwóch filmach oceń, czy seria zostaje.
