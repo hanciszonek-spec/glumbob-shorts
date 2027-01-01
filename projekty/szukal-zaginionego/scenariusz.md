@@ -37,7 +37,7 @@ Postacie: O opowiadacz, M zaginiony (pogodny, pomocny), R ratowniczka (zmęczona
 - c1 M: Proszę pani. To ja.
 - c2 R: Tak, tak. Proszę szukać dalej.
 - c3 O: To prawda. Opowiadał potem, że mu nie uwierzyli.
-- c4 O: Uratował go kolega. Zobaczył go i powiedział: przecież to on.
+- c4 O: Wszystko wyjaśnia się dopiero, gdy widzi go kolega.
 - d1 R (do radia): Mamy zaginionego. Ale straciliśmy najlepszego ochotnika.
 Pętla: M znów świeci latarką, „A kogo szukamy?” tylko gestem.
 
