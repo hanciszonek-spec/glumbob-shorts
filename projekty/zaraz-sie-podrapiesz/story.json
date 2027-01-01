@@ -1,0 +1,148 @@
+{
+ "title": "Zaraz sie podrapiesz",
+ "voice": {
+  "sid": 5,
+  "speed": 1.13
+ },
+ "tail": 0.7,
+ "lines": [
+  {
+   "id": "a1",
+   "say": "Zaraz zaczniesz się drapać.",
+   "cap": [
+    "ZARAZ ZACZNIESZ SIĘ|*DRAPAĆ*"
+   ],
+   "gap": 0.15
+  },
+  {
+   "id": "a2",
+   "say": "Chociaż nic cię nie ugryzie!",
+   "cap": [
+    "CHOCIAŻ NIC CIĘ|*NIE UGRYZIE*"
+   ],
+   "gap": 0.3,
+   "gain": 1
+  },
+  {
+   "id": "a3",
+   "say": "Niemcy. Profesor zaprasza ludzi na wykład o swędzeniu.",
+   "cap": [
+    "NIEMCY",
+    "WYKŁAD O *SWĘDZENIU*"
+   ],
+   "gap": 0.15
+  },
+  {
+   "id": "a4",
+   "say": "Pokazuje im pchły.",
+   "cap": [
+    "POKAZUJE *PCHŁY*"
+   ],
+   "gap": 0.08
+  },
+  {
+   "id": "a5",
+   "say": "Potem roztocza.",
+   "cap": [
+    "POTEM *ROZTOCZA*"
+   ],
+   "gap": 0.1
+  },
+  {
+   "id": "a6",
+   "say": "Podrapaną skórę.",
+   "cap": [
+    "PODRAPANĄ *SKÓRĘ*"
+   ],
+   "gap": 0.25
+  },
+  {
+   "id": "a7",
+   "say": "Na sali stoi kamera. Ale nie nagrywa profesora.",
+   "cap": [
+    "NA SALI STOI *KAMERA*",
+    "ALE NIE NAGRYWA|PROFESORA"
+   ],
+   "gap": 0.35
+  },
+  {
+   "id": "a8",
+   "say": "Nagrywa publiczność!",
+   "cap": [
+    "NAGRYWA|*PUBLICZNOŚĆ*"
+   ],
+   "hot": true,
+   "gap": 0.2
+  },
+  {
+   "id": "a9",
+   "say": "A publiczność zaczyna się drapać.",
+   "cap": [
+    "A PUBLICZNOŚĆ ZACZYNA SIĘ|*DRAPAĆ*"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "a10",
+   "say": "Inni badacze puścili ludziom film. Ktoś się na nim drapie.",
+   "cap": [
+    "INNE BADANIE:|LUDZIE OGLĄDAJĄ *FILM*",
+    "KTOŚ SIĘ NA NIM|*DRAPIE*"
+   ],
+   "gap": 0.2
+  },
+  {
+   "id": "a11",
+   "say": "Podrapało się prawie dwie trzecie osób!",
+   "cap": [
+    "PODRAPAŁO SIĘ PRAWIE|*2/3 OSÓB*"
+   ],
+   "gap": 0.3,
+   "check": "Podrapało się prawie dwie trzecie osób!"
+  },
+  {
+   "id": "a12",
+   "say": "Bo na sam widok mózg włącza obszary od prawdziwego swędzenia.",
+   "cap": [
+    "NA SAM WIDOK *MÓZG*",
+    "WŁĄCZA OBSZARY|*PRAWDZIWEGO SWĘDZENIA*"
+   ],
+   "gap": 0.25
+  },
+  {
+   "id": "a13",
+   "say": "Po co? Jedna z hipotez: to stary alarm.",
+   "cap": [
+    "PO CO?",
+    "HIPOTEZA: TO|*STARY ALARM*"
+   ],
+   "gap": 0.15
+  },
+  {
+   "id": "a14",
+   "say": "Sąsiad się drapie? To mogą być pchły. Sprawdź też siebie!",
+   "cap": [
+    "SĄSIAD SIĘ *DRAPIE?*",
+    "TO MOGĄ BYĆ *PCHŁY*",
+    "SPRAWDŹ TEŻ *SIEBIE*"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "a15",
+   "say": "Ludzie najczęściej drapią się wtedy po głowie.",
+   "cap": [
+    "NAJCZĘŚCIEJ DRAPIEMY SIĘ|PO *GŁOWIE*"
+   ],
+   "gap": 0.45
+  },
+  {
+   "id": "a16",
+   "say": "A gdzie ty masz teraz rękę?",
+   "cap": [
+    "A GDZIE TY MASZ TERAZ|*RĘKĘ?*"
+   ],
+   "speed": 0.97
+  }
+ ]
+}

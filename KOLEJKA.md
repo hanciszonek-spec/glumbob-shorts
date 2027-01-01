@@ -13,7 +13,6 @@ Status: `do sprawdzenia` = pomysł, fakty trzeba potwierdzić przed scenariuszem
 | C | Pająk, który udaje trupa z grzybem (Taczanowskia waska) | Martwy pająk. Dotykasz go, a on ucieka | jedno źródło: ZME Science 12.2026, znajdź drugie |
 | A | Przycisk zamykania drzwi w windzie | Naciskasz go od lat. Czy w ogóle działa? | do sprawdzenia, sytuacja w Polsce osobno |
 | B | Koń, który umiał liczyć (Mądry Hans) | Geniusz oszukał komisję, nie wiedząc o tym | do sprawdzenia |
-| A | Dlaczego swędzi, gdy ktoś mówi o pchłach | Widz zaczyna się drapać w trakcie filmu | do sprawdzenia |
 | C | Ryba znaleziona w innej rybie (Epigonus masamunei) | Nikt nie widział jej żywej | jedno źródło: ZME Science 12.2026, znajdź drugie |
 
 ## Dłuższe filmy
