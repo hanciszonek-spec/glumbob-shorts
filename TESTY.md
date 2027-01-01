@@ -8,6 +8,10 @@
 - Wygrywa wariant lepszy w co najmniej 2 z 3 par i w średniej. Zwycięzca staje się standardem, a przegrany wraca najwyżej raz.
 - Remis: wybierz wariant tańszy w produkcji i testuj coś innego.
 
+## Ograniczenie (dopisane 1 stycznia)
+Każdy film ma inny temat, więc blok nie udowodni, że wygrał sam hook. Wynik to wskazówka. W bloku 1 zapisuj też typ tematu (praca, rodzina, zwierzę, historia) i powód udostępnienia, bo temat może wyjaśniać więcej niż hook.
+Blok 1, przydział: 4.01 B, 6.01 A, 7.01 B, 8.01 B, 11.01 A, 12.01 A. Film z 9.01 poza testem.
+
 ## Kolejność
 | Blok | Publikacje | Wariant A | Wariant B | Decyduje |
 |---|---|---|---|---|
