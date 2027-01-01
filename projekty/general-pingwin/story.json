@@ -5,7 +5,7 @@
  "voice": {
   "ref": "opowiadacz.wav",
   "styl": "amused storyteller, lively, clear natural phrasing",
-  "tempo": 1.13
+  "tempo": 1.26
  },
  "voices": {
   "SG": {
@@ -30,7 +30,7 @@
     "BACZNOŚĆ!",
     "IDZIE|*GENERAŁ!*"
    ],
-   "gain": 2,
+   "gain": 1,
    "hot": 1,
    "gap": 0.12,
    "calosc": 1,
@@ -54,35 +54,31 @@
    "cap": [
     "*GENERAŁ* PINGWIN!"
    ],
-   "gain": 3,
-   "hot": 1,
-   "gap": 0.22
+   "gap": 0.16,
+   "ref": "sierzant-spokojny.wav",
+   "styl": "stern, firm, speaking voice, dead serious, not shouting"
   },
   {
    "id": "n1",
    "who": "SZ",
-   "say": "A co on zrobił?",
+   "say": "Za jakie zasługi?",
    "cap": [
-    "A CO ON *ZROBIŁ?*"
+    "ZA JAKIE *ZASŁUGI?*"
    ],
    "gap": 0.1,
-   "styl": "whispering loudly, curious, naive"
+   "gain": -2,
+   "styl": "quiet, curious, normal speaking voice"
   },
   {
    "id": "n2",
    "who": "SG",
-   "say": "Nic! I robi to świetnie!",
+   "say": "Bo równo maszeruje.",
    "cap": [
-    "*NIC!*",
-    "I ROBI TO|*ŚWIETNIE!*"
+    "BO RÓWNO|*MASZERUJE*"
    ],
-   "gain": 1,
-   "gap": 0.14,
-   "styl": "proud, loud, dead serious",
-   "calosc": 1,
-   "cisza": 0.35,
-   "tempo": 1.25,
-   "check": "Nic! I robi to świetnie!"
+   "gap": 0.2,
+   "ref": "sierzant-spokojny.wav",
+   "styl": "calm, proud, dead serious, normal volume"
   },
   {
    "id": "a2",
@@ -103,19 +99,19 @@
   },
   {
    "id": "b2",
-   "say": "Żołnierze wracają do zoo w Edynburgu, a on dostaje awans!",
+   "say": "Żołnierze wracają do zoo w Edynburgu, a on dostaje wyższy stopień.",
    "cap": [
     "ŻOŁNIERZE WRACAJĄ|DO ZOO W *EDYNBURGU*",
-    "A ON DOSTAJE|*AWANS!*"
+    "A ON DOSTAJE|*WYŻSZY STOPIEŃ*"
    ],
-   "gap": 0.08,
+   "gap": 0.1,
    "styl": "amused, clear diction"
   },
   {
    "id": "b4",
-   "say": "Potem sierżant! A w końcu... rycerz!",
+   "say": "Potem jeszcze wyższy. A w końcu... rycerz!",
    "cap": [
-    "POTEM SIERŻANT",
+    "POTEM JESZCZE|*WYŻSZY*",
     "W KOŃCU...|*RYCERZ!*"
    ],
    "gap": 0.1,
@@ -125,34 +121,34 @@
   {
    "id": "b5",
    "who": "SZ",
-   "say": "Jaki rycerz?!",
+   "say": "Naprawdę?",
    "cap": [
-    "JAKI *RYCERZ?!*"
+    "*NAPRAWDĘ?*"
    ],
-   "hot": 1,
-   "gap": 0.06,
-   "styl": "shocked, loud, clear"
+   "gap": 0.1,
+   "styl": "surprised, normal volume, clear diction"
   },
   {
    "id": "b6",
    "who": "SG",
-   "say": "Król się zgodził!",
+   "say": "Król się zgodził.",
    "cap": [
-    "*KRÓL* SIĘ ZGODZIŁ!"
+    "*KRÓL* SIĘ ZGODZIŁ"
    ],
-   "gain": 2,
-   "gap": 0.2
+   "gap": 0.2,
+   "ref": "sierzant-spokojny.wav",
+   "styl": "calm, dry, matter of fact"
   },
   {
    "id": "b7",
    "who": "SZ",
-   "say": "A mój awans?",
+   "say": "A kiedy ja?",
    "cap": [
-    "A *MÓJ* AWANS?"
+    "A KIEDY *JA?*"
    ],
-   "gain": -2,
+   "gain": -3,
    "gap": 0.16,
-   "styl": "hurt, pleading, sad"
+   "styl": "quiet, hurt, pleading"
   },
   {
    "id": "b8",
@@ -161,8 +157,9 @@
    "cap": [
     "A POŁKNIESZ|CAŁEGO *ŚLEDZIA?*"
    ],
-   "gap": 0.4,
-   "styl": "mocking, sarcastic, grumpy"
+   "gap": 0.35,
+   "ref": "sierzant-spokojny.wav",
+   "styl": "calm, mocking, sarcastic, low voice"
   },
   {
    "id": "c1",
@@ -198,9 +195,9 @@
    "cap": [
     "TO ILE ON MA *LAT?*"
    ],
-   "hot": 1,
    "gap": 0.14,
-   "styl": "shocked, very fast"
+   "gain": -1,
+   "styl": "surprised, normal speaking volume"
   },
   {
    "id": "d3",
@@ -220,8 +217,8 @@
    "cap": [
     "CZYLI ON TO|*ODZIEDZICZYŁ?!*"
    ],
-   "hot": 1,
-   "gap": 0.1,
+   "gap": 0.12,
+   "gain": -2,
    "styl": "incredulous, clear diction",
    "seed": 2
   },
@@ -233,13 +230,13 @@
     "CISZEJ!",
     "GENERAŁ *ŚPI*"
    ],
-   "gain": -3,
-   "gap": 0.5,
+   "gain": -5,
+   "gap": 0.45,
    "styl": "stern, quiet, clear diction",
    "seed": 2,
    "calosc": 1,
-   "cisza": 0.35,
-   "tempo": 1.05
+   "cisza": 0.3,
+   "tempo": 1.08
   },
   {
    "id": "e1",

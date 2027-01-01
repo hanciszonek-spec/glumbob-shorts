@@ -16,7 +16,11 @@ def vox(P,text,styl,ref,seed):   # VoxCPM2: głos z próbki (assets/glosy) + sty
     import subprocess,tempfile
     H=os.path.dirname(os.path.abspath(__file__));V=C+'/vox';R=next(q for q in(f'{P}/{ref}',f'{H}/../assets/glosy/{ref}') if os.path.exists(q))
     with tempfile.TemporaryDirectory() as d:
-        subprocess.run([V+'/voxcpm2-cli','--cpu','--seed',str(seed),'-t',(f'({styl})' if styl else '')+text,'-r',R,'-o',d+'/o.wav',V+'/base.gguf',V+'/acoustic.gguf'],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=900)
+        for proba in range(4):   # czasem nagranie się zapętla i zjada pamięć: inny seed
+            try: subprocess.run([V+'/voxcpm2-cli','--cpu','--seed',str(seed+proba*1000),'-t',(f'({styl})' if styl else '')+text,'-r',R,'-o',d+'/o.wav',V+'/base.gguf',V+'/acoustic.gguf'],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=max(120,40+6*len(text)));break
+            except (subprocess.CalledProcessError,subprocess.TimeoutExpired):
+                if proba==3: raise
+                print('ponawiam nagranie:',text[:40],flush=True)
         sr,x=wavfile.read(d+'/o.wav')
     return (x/32768 if x.dtype==np.int16 else x).astype(np.float32),sr
 def scisnij(x,sr,mx=.16):   # cisza w środku kwestii najwyżej mx sekundy
@@ -37,6 +41,18 @@ def hear(W,x,sr):
     return ' '.join(q.text for q in W.transcribe(y,language='pl',beam_size=3,condition_on_previous_text=False,without_timestamps=True)[0]).strip()
 def norm(s): return re.sub(r'p[ei]n[gk][uw]{1,2}in','pingwin',re.sub(r'[^a-ząćęłńóśźż0-9]','',s.lower()))
 def err(a,b): return 1-difflib.SequenceMatcher(None,norm(a),norm(b),autojunk=False).ratio()
+def fon(w):   # zapis zbliżony do wymowy: końcowe rz = sz, ó = u, ch = h
+    w=re.sub(r'[^a-ząćęłńóśźż0-9]','',w.lower());w=re.sub(r'^p[ei]n[gk]?[uw]*w?i','pingwi',w)
+    for a,b in(('rz','ż'),('ch','h'),('ó','u'),('ł','l')): w=w.replace(a,b)
+    return re.sub('ż$','sz',w)
+def zle_slowa(a,b):   # słowa z tekstu, których nie słychać poprawnie: jedno wystarcza, żeby odrzucić nagranie
+    A=[fon(w) for w in a.split() if fon(w)];B=[fon(w) for w in b.split() if fon(w)];B+=[x+y for x,y in zip(B,B[1:])];o=[]
+    J=''.join(fon(w) for w in b.split())
+    if J==''.join(A): return o   # różnica tylko w spacjach
+    for w in A:
+        q=max([difflib.SequenceMatcher(None,w,v,autojunk=False).ratio() for v in B] or [0])
+        if q<(.99 if len(w)<4 else .88) and not(len(w)>3 and w in J): o.append(w)
+    return o
 def pitch(x,sr):
     o=[];n=int(.04*sr)
     for i in range(0,len(x)-n,int(.02*sr)):
@@ -48,7 +64,14 @@ def pitch(x,sr):
 def trim(x,sr):
     n=int(.01*sr);e=np.array([np.sqrt((x[i:i+n]**2).mean()) for i in range(0,len(x)-n,n)]);k=np.where(e>max(.012,e.max()*.035))[0]
     return x[max(0,k[0]*n-n):min(len(x),(k[-1]+4)*n)]
-PAUZA={'.':.30,'!':.26,'?':.34,'…':.42}   # cisza po zdaniu w środku kwestii; interpunkcja musi być słyszalna
+PAUZA={'.':.24,'!':.20,'?':.28,'…':.34}   # cisza po zdaniu w środku kwestii; interpunkcja musi być słyszalna
+def _slysz(F):   # Whisper w osobnym procesie, żeby po ocenie oddał całą pamięć modelowi głosu
+    W=asr();o={}
+    for f in F: q=np.load(f);o[f]=hear(W,q['x'],int(q['sr']))
+    return o
+def slysz(F):
+    import multiprocessing as mp
+    with mp.get_context('spawn').Pool(1) as P: return P.apply(_slysz,(F,))
 def zdania(t): return [q for q in re.split(r'(?<=[.!?…])\s+(?=[A-ZĄĆĘŁŃÓŚŹŻ])',t.strip()) if q]
 def pauza(z):
     z=z.rstrip()
@@ -62,7 +85,7 @@ def takes(P,st,V,G):
     for tura in(st.get('proby',2),4):
         L=[]
         for l in st['lines']:
-            g={**V,**G.get(l.get('who'),{})};Z=[l['say']] if l.get('calosc') else zdania(l['say']);K=[l.get('check',l['say'])] if l.get('calosc') else zdania(l.get('check',l['say']))
+            g={**V,**G.get(l.get('who'),{}),**({'ref':l['ref']} if 'ref' in l else {})};Z=[l['say']] if l.get('calosc') else zdania(l['say']);K=[l.get('check',l['say'])] if l.get('calosc') else zdania(l.get('check',l['say']))
             for n,z in enumerate(Z):
                 f,v=plik(P,z,l,g)
                 if os.path.exists(f) or any(q[1]==f for q in L): continue
@@ -70,16 +93,16 @@ def takes(P,st,V,G):
                     if not os.path.exists(f'{v}-{k}.npz'): x,sr=vox(P,z,l.get('styl',g.get('styl','')),g['ref'],l.get('seed',1)*100+k);np.savez(f'{v}-{k}.npz',x=trim(x,sr),sr=sr);print('nagrane',l['id'],n+1,'próba',k+1,flush=True)
                 L.append((z,f,v,K[n] if len(K)==len(Z) else z))
         if not L: return
-        W=asr()
+        S=slysz([f'{v}-{k}.npz' for _,_,v,_ in L for k in range(tura)])
         for z,f,v,wz in L:
             best=None
             for k in range(tura):
-                q=np.load(f'{v}-{k}.npz');x=q['x'];sr=int(q['sr']);h=hear(W,x,sr);e=err(wz,h);m,s=pitch(x,sr);cps=len(norm(z))/(len(x)/sr)
+                q=np.load(f'{v}-{k}.npz');x=q['x'];sr=int(q['sr']);h=S[f'{v}-{k}.npz'];e=err(wz,h);m,s=pitch(x,sr);cps=len(norm(z))/(len(x)/sr)
                 py=.12 if ('?' in z and '?' not in h) else 0   # pytanie ma brzmieć jak pytanie
-                o=(round(e,1)+py+(.3 if cps<(5 if len(norm(z))<9 else 7) or cps>24 else 0),round(e,2)*10-min(s,4.5)*.5)
-                if best is None or o<best[0]: best=(o,x,h,e,py)
-            if best[0][0]<=.1 or tura==4: np.savez(f,x=best[1],sr=sr,h=best[2],e=best[3],py=best[4])
-        del W;gc.collect()
+                sl=zle_slowa(wz,h);o=(round(e,1)+py+.2*len(sl)+(.3 if cps<(5 if len(norm(z))<9 else 7) or cps>24 else 0),round(e,2)*10-min(s,4.5)*.5)
+                if best is None or o<best[0]: best=(o,x,h,e,py,' '.join(sl))
+            if best[0][0]<=.1 or tura==4: np.savez(f,x=best[1],sr=sr,h=best[2],e=best[3],py=best[4],sl=best[5])
+        gc.collect()
 def sklej(P,l,g):
     o=[];H=[];E=[];cz=[];t=0.;Z=[l['say']] if l.get('calosc') else zdania(l['say']);te=l.get('tempo',g.get('tempo',1));pt=l.get('pitch',g.get('pitch',1));zle=''
     for n,z in enumerate(Z):
@@ -88,6 +111,7 @@ def sklej(P,l,g):
         x=tempo(scisnij(x,sr,l.get('cisza',.22)),sr,te/pt);x=x/np.sqrt((x**2).mean())*.1;m=int(.005*sr);x[:m]*=np.linspace(0,1,m);x[-m:]*=np.linspace(1,0,m)
         cz.append(t);o.append(x);t+=len(x)/sr;H.append(str(q['h']));E.append(float(q['e']))
         if float(q['py']): zle+=' PYTANIE BEZ INTONACJI'
+        if 'sl' in q and str(q['sl']): zle+=' ŹLE SŁYCHAĆ: '+str(q['sl'])
         if n<len(Z)-1: p=l.get('pauza',pauza(z));o.append(np.zeros(int(p*sr),np.float32));t+=p
     k=len(zdania(l['say']))-1
     if l.get('calosc') and k>0:   # nagrane razem: początki zdań z najdłuższych cisz, żeby napisy i tak trafiały w słowa
@@ -108,7 +132,7 @@ def run(P):
     if X and not os.path.exists(C+'/vox/acoustic.gguf'): raise SystemExit('Brak VoxCPM2: uruchom scripts/setup_vox.sh (albo usuń "glos":"vox", żeby użyć Supertonic)')
     if X: takes(P,st,V,G)
     for l in st['lines']:
-        if X: x,sr,h,e,cz,zle=sklej(P,l,{**V,**G.get(l.get('who'),{})})
+        if X: x,sr,h,e,cz,zle=sklej(P,l,{**V,**G.get(l.get('who'),{}),**({'ref':l['ref']} if 'ref' in l else {})})
         g={'sid':sid,'speed':base,**G.get(l.get('who'),{})};vs=g['sid'];pt=l.get('pitch',g.get('pitch',1))
         if not X: sp=l.get('speed',g['speed']);key=hashlib.sha1((f"{l['say']}|{vs}|{sp}|{l.get('hot')}"+(f"|{pt}" if pt!=1 else '')).encode()).hexdigest()[:16];f=f'{P}/.takes/{key}.npz'
         if not X and not os.path.exists(f):

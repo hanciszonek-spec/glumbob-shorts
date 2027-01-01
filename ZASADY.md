@@ -33,6 +33,13 @@ Hania zleciła stałą analizę i ulepszanie. Zrób to przed wyborem tematu:
 - Historia grana przez postacie z charakterem, a nie wykład lektora. Żart rośnie co najmniej trzy razy.
 - Głos: VoxCPM2 z assets/glosy, wskazówki aktorskie osobno dla ważnych kwestii. Opowiadacz (opowiadacz.wav) jest stały.
 - Uwagi Hani (1 stycznia), nie mogą się powtórzyć: zdublowane napisy, lektor czytający bez interpunkcji, trzęsący się ekran na początku. Przed oddaniem obejrzyj klatkę z każdej kwestii, sprawdź, że `film` nie zgłosił dubli i pytań bez intonacji, i przeczytaj napisy razem z tekstem lektora.
+- **Głos, uwagi Hani (1 stycznia), obowiązują zawsze:**
+  - Każde słowo brzmi poprawnie. Komunikat „ŹLE SŁYCHAĆ” lub „SPRAWDŹ” to nagranie do poprawki, nigdy do przepuszczenia. Po dwóch nieudanych próbach zmień słowo.
+  - Zbitki, które model psuje: „co on”, samo „Nic!”, „rycerz” na końcu okrzyku, „awans”. Omijaj je innym zdaniem.
+  - Żadnych przeciągniętych sylab. Kwestia nienaturalnie długa dostaje nowe nagranie lub krótszy tekst.
+  - Opowiadacz mówi żwawo: `tempo` 1.22–1.30, z zachowaniem pauz po znakach.
+  - Krzyk najwyżej raz lub dwa razy w filmie i tylko z powodu w scenie. Reszta to normalna rozmowa: styl „normal speaking volume” i spokojna próbka głosu (np. sierzant-spokojny.wav).
+  - Odpowiedź musi pasować do pytania i być żartem zrozumiałym od razu.
 - Ruch ust zgodny z głosem, kolor napisu przypisany do postaci.
 - Koncept kanału zmienia tylko Hania. Propozycje zapisuj w raporcie, nie wprowadzaj ich bez jej zgody.
 - Przed oddaniem wypisz trzy najsłabsze rzeczy i popraw je. Dopiero potem oceń film.

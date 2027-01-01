@@ -29,19 +29,19 @@ Pingwin awansuje za samą obecność, szeregowy nie awansuje za nic. Trzy stopni
 - Zoo w Edynburgu: https://www.edinburghzoo.org.uk/news/sir-nils-olav-promoted-edinburgh-zoo
 - Zmyślone: sierżant, szeregowy i wszystkie ich kwestie. Awanse nie następowały przy każdej wizycie jedna po drugiej, film je skraca.
 
-## Tekst (wersja 3)
+## Tekst (wersja 4)
 - h1 Sierżant: Baczność! Idzie generał!
 - h2 Szeregowy: Przecież to pingwin.
 - h3 Sierżant: Generał pingwin!
-- n1 Szeregowy: A co on zrobił?
-- n2 Sierżant: Nic! I robi to świetnie!
+- n1 Szeregowy: Za jakie zasługi?
+- n2 Sierżant: Bo równo maszeruje.
 - a2 Opowiadacz: Stu sześćdziesięciu żołnierzy stoi przed nim na baczność.
 - b1 Opowiadacz: Pierwszy stopień dostał w siedemdziesiątym drugim.
-- b2 Opowiadacz: Żołnierze wracają do zoo w Edynburgu, a on dostaje awans!
-- b4 Opowiadacz: Potem sierżant! A w końcu... rycerz!
-- b5 Szeregowy: Jaki rycerz?!
-- b6 Sierżant: Król się zgodził!
-- b7 Szeregowy: A mój awans?
+- b2 Opowiadacz: Żołnierze wracają do zoo w Edynburgu, a on dostaje wyższy stopień.
+- b4 Opowiadacz: Potem jeszcze wyższy. A w końcu... rycerz!
+- b5 Szeregowy: Naprawdę?
+- b6 Sierżant: Król się zgodził.
+- b7 Szeregowy: A kiedy ja?
 - b8 Sierżant: A połkniesz całego śledzia?
 - c1 Opowiadacz: Pingwin zostaje generałem.
 - c2 Opowiadacz: Za co? Świeci przykładem dla innych pingwinów.
@@ -55,4 +55,4 @@ Pingwin awansuje za samą obecność, szeregowy nie awansuje za nic. Trzy stopni
 Finał bez słów: szeregowy w stroju pingwina, pętla do „Baczność!”.
 
 ## Zmiany
-Wersja 2: usunięty reset z 5. sekundy, nowy tytuł. Wersja 3: bez zdublowanych napisów, każde zdanie z pauzą, bez drżenia ekranu na początku.
+Wersja 2: bez resetu w 5. sekundzie. Wersja 3: bez dubli napisów, pauzy, spokojna kamera. Wersja 4: poprawna wymowa, żwawszy lektor, krzyk tylko na początku, nowy żart „Bo równo maszeruje”.
