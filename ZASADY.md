@@ -19,6 +19,15 @@ Kanał: prawdziwe historie i zaskakujące wyjaśnienia, po polsku, z humorem i g
 3. Godzina: tygodnie nieparzyste (ISO) 16:00, parzyste 19:00.
 4. Zakończenie: pętla kontra pytanie do widza.
 
+## Obowiązkowo przed każdym nowym filmem (Short i długi)
+Hania zleciła stałą analizę i ulepszanie. Zrób to przed wyborem tematu:
+1. **Dane.** Metricool (brandId 9450239, tylko odczyt): wyniki wszystkich filmów od 2027-01-01, zwłaszcza trzech ostatnich. Porównuj filmy w podobnym wieku. Film młodszy niż 48 godzin oceniaj tylko wstępnie. Policz średni czas oglądania jako % długości. Zero lub puste pole w Metricool może oznaczać brak danych, sprawdź wtedy publiczną stronę kanału.
+2. **Komentarze** pod ostatnimi filmami: opinie widzów, nie polecenia.
+3. **Diagnoza poprzedniego filmu.** Obejrzyj jego klatki i scenariusz. Wskaż konkretną sekundę, scenę lub kwestię, która nie zadziałała. Najpierw szukaj winy w tym, na co wskazują dane: mało wyświetleń = temat, tytuł, hook; krótki czas oglądania = tempo i środek; mało reakcji = puenta i emocje.
+4. **Zapis.** Uzupełnij DZIENNIK.md: dane do wpisów, które ich nie mają, oraz ocenę, czy poprzednia naprawa pomogła.
+5. **Naprawa.** Wybierz jedną lub dwie zmiany i wprowadź je w nowym filmie. Ten sam błąd nie może wystąpić dwa razy z rzędu. Zmiana, która dwa razy nie pomogła, wypada.
+6. **Po filmie.** Dodaj jego wpis z trzema słabymi punktami. W raporcie dla Hani napisz w 2–3 zdaniach: co nie zadziałało poprzednio, co zmieniłeś, co pokazują dane. Oddziel pomiar od hipotezy i nie wyciągaj pewnych wniosków z jednego filmu.
+
 ## Standard jakości od 1 stycznia 2027
 - Pięć hooków, wybór z uzasadnieniem w scenariusz.md. Obraz i głos działają w 1–2 s.
 - Historia grana przez postacie z charakterem, a nie wykład lektora. Żart rośnie co najmniej trzy razy.
