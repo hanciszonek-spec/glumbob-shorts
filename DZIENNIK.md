@@ -16,7 +16,7 @@ Wzór:
 - Dane: brak, przed publikacją.
 - Nie zadziałało (ocena własna): pingwin pojawia się dopiero po ok. 2,3 s; środek z awansami jest najspokojniejszy; 47 s zamiast 35–45.
 - Przyczyna: hipoteza. Trzy podobne sceny awansów bez reakcji postaci.
-- Naprawa w następnym filmie: w środkowej części co najmniej jedna reakcja lub przeszkoda na każde 5 s, rozwiązanie hooka do 2 s, długość do 45 s.
+- Naprawa w następnym filmie: w środkowej części co najmniej jedna reakcja lub przeszkoda na każde 5 s, długość do 45 s, po „Generał pingwin!” brak resetu „To się dzieje naprawdę. Zoo w Edynburgu”.
 - Sprawdzenie: za wcześnie.
 
 ### 2027-01-02 Zaraz się podrapiesz
@@ -27,8 +27,14 @@ Wzór:
 - Sprawdzenie: za wcześnie.
 
 ### 2027-01-01 Pogrzeb pizzy
-- Dane: brak, za świeże.
-- Nie zadziałało (ocena własna): 63 s, jeden głos, odległy temat.
-- Przyczyna: hipoteza.
-- Naprawa: krócej i więcej codziennych tematów.
-- Sprawdzenie: za wcześnie.
+- Dane (po 4 godzinach, wstępne): zatrzymanie widzów najlepsze na kanale, % obejrzenia najniższy z polskich filmów.
+- Nie zadziałało: w 2. sekundzie film zdradza 30 000 pizz, w 5. zaczyna się od nowa („Michigan, 1973”). 64 s to za długo.
+- Przyczyna: hipoteza. Hook działa, ale po nim nie ma na co czekać.
+- Naprawa: zakaz resetu i zdradzania odpowiedzi (HOOKI.md), 35–45 s.
+- Sprawdzenie: po 72 godzinach z wykresem utrzymania uwagi.
+
+### przed 2027 Wrony i maska
+- Dane: najwięcej wyświetleń i subskrypcji na kanale. Największy odpływ widzów między 4. a 7. sekundą.
+- Nie zadziałało: plansza „Seattle, 2006” dokładnie w tym miejscu.
+- Przyczyna: hipoteza oparta na zgodności czasu z wykresem.
+- Naprawa: miejsce i rok dopiero po 10. sekundzie.

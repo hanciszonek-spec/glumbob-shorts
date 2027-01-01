@@ -5,7 +5,7 @@
 | Czas | Zadanie |
 | --- | --- |
 | 0-3 s | Hook. Najdziwniejsze prawdziwe zdanie z całej historii, bez wyjaśnienia |
-| 3-12 s | Kto, gdzie, co się wydaje. Widz rozumie sytuację, ale źle zgaduje, dokąd zmierza |
+| 3-10 s | Zagadka się pogarsza w tej samej scenie. Bez „kto, gdzie, kiedy” |
 | 12-35 s | Eskalacja. Każda scena dziwniejsza od poprzedniej, nowa informacja co 3-5 s |
 | 35-52 s | Kulminacja. Fakt, który odwraca założenie z początku |
 | 52-65 s | Finał. Puenta, ironia albo szczegół, po którym chce się obejrzeć od nowa |
@@ -22,6 +22,8 @@ Celuj w 35-45 sekund. Krótsza historia jest lepsza od naciągniętej.
 - Puenta wizualna jest mocniejsza od powiedzianej. Ostatnia klatka powinna prowadzić do pierwszej.
 
 ## Hook
+
+Najpierw przeczytaj HOOKI.md w głównym katalogu repozytorium. Ma pierwszeństwo przed tym rozdziałem i przed tabelą budowy: przed 10. sekundą nie podawaj miejsca, roku ani przedstawienia postaci.
 
 Obraz i głos muszą zadziałać w 1-2 sekundy, bez przedstawiania kanału. Hook obiecuje tę historię, ale nie zdradza puenty. Napisz pięć wersji, każdą innym sposobem, i wybierz najlepszą:
 

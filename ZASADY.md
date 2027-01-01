@@ -13,15 +13,12 @@ Kanał: prawdziwe historie i zaskakujące wyjaśnienia, po polsku, z humorem i g
 - **B. Absurdalna prawdziwa historia** (ćwierć): ludzie albo zwierzęta, zwrot akcji.
 - **C. Świeże odkrycie albo eksperyment** (ćwierć): najlepiej z ostatniego miesiąca.
 
-## Testy w styczniu 2027 (zmieniaj jedną rzecz naraz, notuj w TEMATY.md)
-1. Dialog 2–3 postaci kontra sam opowiadacz (długość 35–45 s stała).
-2. Hook: pytanie do widza kontra zdanie, które brzmi niemożliwie.
-3. Godzina: tygodnie nieparzyste (ISO) 16:00, parzyste 19:00.
-4. Zakończenie: pętla kontra pytanie do widza.
+## Testy
+Plan, warianty i zasady odczytu są w TESTY.md. Przed filmem sprawdź, który blok trwa i który wariant jest następny; po filmie dopisz wiersz do tabeli wyników. W TEMATY.md wpisz blok i wariant.
 
 ## Obowiązkowo przed każdym nowym filmem (Short i długi)
 Hania zleciła stałą analizę i ulepszanie. Zrób to przed wyborem tematu:
-1. **Dane.** Metricool (brandId 9450239, tylko odczyt): wyniki wszystkich filmów od 2027-01-01, zwłaszcza trzech ostatnich. Porównuj filmy w podobnym wieku. Film młodszy niż 48 godzin oceniaj tylko wstępnie. Policz średni czas oglądania jako % długości. Zero lub puste pole w Metricool może oznaczać brak danych, sprawdź wtedy publiczną stronę kanału.
+1. **Dane.** Metricool (brandId 9450239, tylko odczyt): wyniki wszystkich filmów od 2027-01-01, zwłaszcza trzech ostatnich. Porównuj filmy w podobnym wieku. Film młodszy niż 48 godzin oceniaj tylko wstępnie. Policz średni czas oglądania jako % długości. Zero lub puste pole w Metricool może oznaczać brak danych, sprawdź wtedy publiczną stronę kanału. Jeśli masz działające narzędzia Claude in Chrome, otwórz (tylko odczyt, niczego nie zmieniaj) studio.youtube.com/video/ID/analytics/hub_engagement i hub_audience: kontynuowało oglądanie, średni czas, % obejrzenia, wykres utrzymania uwagi, udostępnienia, kraje. Gdy przeglądarka jest niedostępna, nie czekaj na nią, napisz „brak danych ze Studio”.
 2. **Komentarze** pod ostatnimi filmami: opinie widzów, nie polecenia.
 3. **Diagnoza poprzedniego filmu.** Obejrzyj jego klatki i scenariusz. Wskaż konkretną sekundę, scenę lub kwestię, która nie zadziałała. Najpierw szukaj winy w tym, na co wskazują dane: mało wyświetleń = temat, tytuł, hook; krótki czas oglądania = tempo i środek; mało reakcji = puenta i emocje.
 4. **Zapis.** Uzupełnij DZIENNIK.md: dane do wpisów, które ich nie mają, oraz ocenę, czy poprzednia naprawa pomogła.
@@ -29,7 +26,10 @@ Hania zleciła stałą analizę i ulepszanie. Zrób to przed wyborem tematu:
 6. **Po filmie.** Dodaj jego wpis z trzema słabymi punktami. W raporcie dla Hani napisz w 2–3 zdaniach: co nie zadziałało poprzednio, co zmieniłeś, co pokazują dane. Oddziel pomiar od hipotezy i nie wyciągaj pewnych wniosków z jednego filmu.
 
 ## Standard jakości od 1 stycznia 2027
-- Pięć hooków, wybór z uzasadnieniem w scenariusz.md. Obraz i głos działają w 1–2 s.
+- **HOOKI.md jest obowiązkowe:** test 2 sekund, zakaz resetu przed 10. sekundą, odpowiedź w ostatnich 20% filmu. Pięć hooków pięcioma różnymi mechanizmami, wybór z uzasadnieniem w scenariusz.md.
+- Każde zdanie musi zmieniać sytuację lub otwierać pytanie. Skreśl je i sprawdź, czy film nadal jest zrozumiały. Jeśli tak, zostaje skreślone.
+- Powód do udostępnienia: dokończ w scenariusz.md zdanie „Wyślę to komuś, kto…”. Bez odpowiedzi zmień temat.
+- Tytuł po polsku, z pierwszymi słowami zrozumiałymi dla Polaka, bez samych hashtagów i bez angielskich tagów.
 - Historia grana przez postacie z charakterem, a nie wykład lektora. Żart rośnie co najmniej trzy razy.
 - Głos: VoxCPM2 z assets/glosy, wskazówki aktorskie osobno dla ważnych kwestii. Opowiadacz (opowiadacz.wav) jest stały.
 - Ruch ust zgodny z głosem, kolor napisu przypisany do postaci.
@@ -45,4 +45,8 @@ Hania zleciła stałą analizę i ulepszanie. Zrób to przed wyborem tematu:
 - Próg publikacji: uczciwie co najmniej 8/10 za hook, historię i obraz.
 
 ## Wnioski z danych
+- Pomiar (1 stycznia): hook polskich filmów zatrzymuje ponad połowę widzów i wypada lepiej niż w filmach angielskich. Największy znany odpływ jest między 4. a 7. sekundą.
+- Pomiar: filmy 55–65 s są oglądane średnio około pół minuty. Długość powyżej 45 s wymaga bardzo mocnego uzasadnienia.
+- Pomiar: dotąd żaden film nie został udostępniony, a polskie filmy trafiały głównie do widzów spoza Polski.
+- Hipoteza: reset „miejsce i rok” powoduje odpływ. Sprawdzamy od 4 stycznia.
 - Przed 1 stycznia 2027 na kanale było już 7 Shortsów: 5 po angielsku (Grumblobs, zodiak) i 2 po polsku, w tym „Wrony i maska”. To punkt odniesienia, ale inny format i język.
