@@ -31,13 +31,14 @@ Postacie: O opowiadacz, M zaginiony (pogodny, pomocny), R ratowniczka (zmęczona
 - a4 O: Mija pół godziny. Aż ktoś woła nazwisko.
 - b1 M: Ale... to moje nazwisko.
 - b2 O: Oblewa go zimny pot.
-- b3 O: W nocy powiedział koledze, że idzie spać. Kolega źle go zrozumiał. Ruszył alarm.
+- b3 O: W nocy powiedział koledze, że idzie spać. Kolega źle go zrozumiał.
 - b4 R: Dzwonimy do niego. Nie odbiera.
 - b5 M: Bo mam nowy telefon.
 - c1 M: Proszę pani. To ja.
 - c2 R: Tak, tak. Proszę szukać dalej.
 - c3 O: To prawda. Opowiadał potem, że mu nie uwierzyli.
-- d1 R (do radia): Zaginionego nie ma. Ale mamy świetnego ochotnika.
+- c4 O: Uratował go kolega. Zobaczył go i powiedział: przecież to on.
+- d1 R (do radia): Mamy zaginionego. Ale straciliśmy najlepszego ochotnika.
 Pętla: M znów świeci latarką, „A kogo szukamy?” tylko gestem.
 
 ## Sceny
@@ -46,11 +47,11 @@ Pętla: M znów świeci latarką, „A kogo szukamy?” tylko gestem.
 3. Głosy z ciemności, światło wszystkich latarek przesuwa się na M. Cisza 0,4 s przed b1.
 4. Retrospekcja w innym kolorze: domek, dwa dymki, „idę spać” zamienia się w pytajnik.
 5. R z telefonem, sygnał połączenia. Obok M stoi z nowym aparatem.
-6. Szeroki kadr o świcie: cała grupa idzie w jedną stronę, M na czele, najbardziej zaangażowany.
+6. Szeroki kadr o świcie: cała grupa idzie w jedną stronę, M na czele, najbardziej zaangażowany. Kolega wskazuje na niego palcem.
 
 ## Fakty i źródła
 - Ok. 1:00 zasnął w domku, kolega źle zrozumiał, że idzie spać; ok. 5:00 dołączył do poszukiwań; po nieco ponad pół godzinie usłyszał nazwisko; „zimny pot”; zmieniony telefon: https://www.snopes.com/news/2021/10/10/search-party-missing-man/
-- „Nie uwierzyli mi” i dalsze poszukiwania (cytat za T24): https://huffingtonpost.co.uk/entry/beyhan-mutlu-reported-missing-search-party_uk_6157300ee4b075408bd6d1cf
+- „Nie uwierzyli mi”, dalsze poszukiwania i to, że sprawę wyjaśnił dopiero kolega, który go zobaczył (cytaty za T24): https://huffingtonpost.co.uk/entry/beyhan-mutlu-reported-missing-search-party_uk_6157300ee4b075408bd6d1cf
 - NIE PISZ: „pijany szukał sam siebie godzinami”. Snopes wskazuje to jako wyolbrzymienie.
-- Kto zgłosił zaginięcie: źródła się różnią (żona albo znajomi), dlatego w tekście jest tylko „Ruszył alarm”.
+- Kto zgłosił zaginięcie: źródła się różnią (żona albo znajomi), dlatego film tego nie mówi.
 - Zmyślone: wszystkie dialogi, but, ratowniczka. Nie podawaj nazwiska, nie rób podobizny.
