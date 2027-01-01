@@ -16,16 +16,20 @@ Hooki to propozycje. Jeśli źródła ich nie potwierdzą, przepisz je. „Widz�
 | C | Ryba znaleziona w innej rybie (Epigonus masamunei) | „Połknęli ją, zanim ktokolwiek ją odkrył.” | scena, niedokończona historia | jedno źródło: ZME Science 12.2026, znajdź drugie |
 
 ## Dłuższe filmy
-Wniosek z rynku (grudzień 2026): pojedyncze historie oszustów na małych polskich kanałach mają zwykle od kilku do kilkuset wyświetleń, a temat Poyais już tam jest. Animacje, w których widz sam wchodzi w sytuację, zbierają na niewielkim kanale od kilku do kilkunastu tysięcy. Nie kopiujemy formuły „Wyobraź sobie”. Robimy prawdziwą historię, w której główną rolę gra widz.
+**DECYZJA HANI: czeka.** Seria o pracach z historii jest odrzucona, nie wracaj do niej. Gdy Hania wybierze koncept, wpisz go tutaj. Jeśli w dniu etapu 1 decyzji nadal nie ma, zrób pierwszy temat konceptu 2, bo nie zmienia on zasad kanału.
 
-**Seria 1: „Twój pierwszy dzień”.** Widz zaczyna prawdziwą, absurdalną pracę z historii. Każdy odcinek: zadanie, szef, rosnące kłopoty, moment „rzucam to”, prawdziwy los takich ludzi. Otwarcie: najgorsza chwila dnia, dopiero potem poranek. Co 60–90 s nowe zagrożenie. Koniec zapowiada następny zawód.
-| Temat | Obietnica tytułu i miniatura | Status |
-|---|---|---|
-| Próbujesz jedzenia dla króla | „Twój pierwszy dzień: testujesz trucizny”. Miniatura: łyżka, przerażona twarz, „SMACZNEGO” | do sprawdzenia, plan: 17 stycznia |
-| Budzisz ludzi, strzelając grochem w okna (knocker-up) | „Twój pierwszy dzień: jesteś budzikiem”. Miniatura: rurka, rozwścieczona twarz w oknie | do sprawdzenia, plan: 31 stycznia |
-| Łapiesz szczury dla miasta | „Twój pierwszy dzień: płacą ci za ogony” | do sprawdzenia, plan: luty |
-| Latarnik na skale | „Twój pierwszy dzień: nikt po ciebie nie wróci” | do sprawdzenia, plan: luty |
+Dane z YouTube, 1 stycznia 2027 (kanał @WyobraźSobiePl, 2,69 tys. subskrypcji): filmy „budzisz się w czyimś ciele” lub o rodzinie i sprawiedliwości mają 221, 67, 55, 30 i 24 tys. wyświetleń. Same supermoce zwykle 1–10 tys. Poziome dwuodcinkowe historie @webbyn-pl: 8–24 tys., pionowe sklejki sezonów tego kanału: 200–700.
 
-**Zapas:** 7 zwierząt, które ośmieszyły naukowców · Najdziwniejsze eksperymenty, które naprawdę przeprowadzono. MacGregor i Poyais: wycofane, temat już zrobiony przez inne polskie kanały.
+**Koncept 1, „Zamiana” (polecany, wymaga zgody Hani, bo to fikcja).** Widz źle kogoś potraktował i budzi się na jego miejscu. Codzienna Polska, humor, sprawiedliwość, wzruszenie w finale. Zawsze oznaczony jako historia zmyślona. Nie używaj tytułu „Wyobraź sobie”.
+- Nawrzeszczałeś na infolinię. Rano to ty odbierasz telefon
+- Budzisz się jako własna babcia i masz jeden dzień
+- Budzisz się jako pies, którego nikt nie wyprowadził
+
+**Koncept 2, „Jedna zmiana” (zgodny z zasadami kanału, prawdziwa nauka).** Jedna zwykła cecha człowieka znika, a dzień widza rozpada się krok po kroku. Każdy skutek oparty na badaniach lub udokumentowanych przypadkach. Bez porad zdrowotnych.
+- Budzisz się i niczego nie możesz zapomnieć
+- Budzisz się i nie czujesz strachu
+- Budzisz się i nikt nie rozpoznaje twojej twarzy, ty ich też nie
+
+**Koncept 3, prawdziwa zagadka w dwóch odcinkach.** Odcinek 1 kończy się w najgorszym momencie, odcinek 2 wychodzi w następną niedzielę. Zajmuje oba długie filmy w miesiącu.
 
 Cel dla długich filmów: w 30. sekundzie zostaje co najmniej 60% widzów, średnio obejrzane co najmniej 40%, klikalność miniatury co najmniej 4%. To cele robocze, nie progi YouTube.
