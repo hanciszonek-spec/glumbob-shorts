@@ -2,7 +2,7 @@
 
 ## Zasady
 - Jeden blok = 6 Shortsów, po 3 na wariant, na przemian (A, B, A, B, A, B). Zmienia się tylko jedna rzecz.
-- Tematy w parze mają podobny filar. Godzina w bloku jest stała.
+- Tematy w parze mają podobny filar. Godzina zmienia się co tydzień (16:00 / 19:00), więc porównuj przede wszystkim pary z tego samego tygodnia.
 - Wynik odczytuj po 72 godzinach od publikacji. Ten sam wiek dla każdego filmu.
 - Przy ok. 1000 wyświetleń różnica poniżej 5 punktów procentowych w „kontynuowało oglądanie” może być przypadkiem. Nie ogłaszaj wtedy zwycięzcy.
 - Wygrywa wariant lepszy w co najmniej 2 z 3 par i w średniej. Zwycięzca staje się standardem, a przegrany wraca najwyżej raz.
